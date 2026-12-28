@@ -14,5 +14,27 @@ section{padding-top:2rem;margin-bottom:1rem}ul{padding:0;margin:0;list-style:non
 aside{background:#e7efeb;padding:clamp(16px,3vw,28px);max-width:750px;border-radius:10px;margin:2rem 0}aside p{font-size:.97rem;color:#334e54;margin:.7rem 0 0}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.65rem .2rem;border-bottom:1px solid #bdcfca}th:first-child,td:first-child{text-align:left}
 .next{display:block;max-width:750px;margin:2rem 0 1rem;border-top:1px solid #c5d2cf;padding-top:1.4rem}footer{font-size:.95rem;border-top:1px solid #c5d2cf;border-bottom:0;margin-top:3rem}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.tile{min-height:0}.tile span{padding-top:.7rem}th,td{font-size:14px}header,footer{font-size:14px}.intro{padding-top:2.2rem}h1{font-size:2.35rem}}
-</style></head><body><header><a class="brand" href="../">Vedant Thaker</a><div class="links"><a href="https://github.com/VEDANT1602">GitHub</a><a href="https://www.linkedin.com/in/vedant-thaker/">LinkedIn ↗</a></div></header>
-<main><div class="intro"><p class="kicker">Marketplaces and experimentation</p><h1>A 1.33-second edge on 51,698 taxi rides</h1></div><div class="copy"><p>I tested what a driver could predict when the meter starts, using just the pickup zone and time. I held out 51,698 August 2024 green taxi trips from the New York City Taxi and Limousine Commission.</p><p>XGBoost beat the local median by 1.33 seconds in mean absolute error. Yet 66 more rides finished within the simpler model’s quoted upper limit. I’d keep that benchmark for another month.</p></div><div class="next"><p class="kicker">Next project</p><h2><a href="../retail-demand-backtest/">Can a forecast beat last week’s sales? →</a></h2></div><a href="../#topic-1">More in marketplaces and experimentation</a></main><footer><span>© 2026 Vedant Thaker</span><a href="https://www.linkedin.com/in/vedant-thaker/">Talk to me about the work ↗</a></footer></body></html>
+</style></head><body><header><a class="brand" href="../">Vedant Thaker</a><div class="links"><a href="https://github.com/VEDANT1602">GitHub</a><a href="https://www.linkedin.com/in/vedant-thaker/">LinkedIn</a></div></header>
+<main><div class="intro"><p class="kicker">Marketplaces and experimentation</p><h1>A 1.33-second edge on 51,698 taxi rides</h1></div>
+<div class="copy">
+  <p>I tested what a driver could predict when the meter starts, using just the pickup zone and time. I held out 51,698 August 2024 green taxi trips from the New York City Taxi and Limousine Commission.</p>
+  <p>XGBoost beat the local median by 1.33 seconds in mean absolute error. Yet 66 more rides finished within the simpler model’s quoted upper limit. I’d keep that benchmark for another month.</p>
+  <h2>Should the allowance depend on the pickup?</h2>
+  <p>I held the XGBoost estimates fixed and used July’s errors to set an allowance for each pickup zone and six-hour period. I kept the citywide allowance for groups with fewer than 100 July rides. I aimed to cover 90% of rides.</p>
+</div>
+<aside>
+  <h2>August rides within the quote</h2>
+  <table>
+    <thead><tr><th scope="col">Allowance</th><th scope="col">Rides</th><th scope="col">Coverage</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Citywide</th><td>46,230</td><td>89.42%</td></tr>
+      <tr><th scope="row">By zone and time</th><td>45,575</td><td>88.16%</td></tr>
+    </tbody>
+  </table>
+  <p>Across all 51,698 rides, average time past the quote fell from 6.91 to 6.87 minutes. Average unused time fell from 13.22 to 12.94 minutes.</p>
+</aside>
+<div class="copy">
+  <p>Average time past the quote fell by only a few seconds, and 655 fewer rides finished within it. I’d keep the citywide allowance for the coverage target and check both rules on a new month.</p>
+  <p>In <a href="../windowcast-eta/">Windowcast</a>, I tested the same question for both ends of a food delivery window.</p>
+</div>
+<div class="next"><p class="kicker">Next project</p><h2><a href="../retail-demand-backtest/">Can a forecast beat last week’s sales? →</a></h2></div><a href="../#topic-1">More in marketplaces and experimentation</a></main><footer><span>© 2026 Vedant Thaker</span><a href="https://www.linkedin.com/in/vedant-thaker/">Talk to me about the work</a></footer></body></html>

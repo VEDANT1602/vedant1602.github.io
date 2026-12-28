@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to make a pizza look more punctual | Vedant Thaker</title><meta name="description" content="I built Windowcast to answer a question I have every time I order dinner. How much does a delivery app gain by showing me a wider time window? I took one forecast per order and changed the window around it."><meta property="og:title" content="How to make a pizza look more punctual"><meta property="og:description" content="I built Windowcast to answer a question I have every time I order dinner. How much does a delivery app gain by showing me a wider time window? I took one forecast per order and changed the window around it.">
+<title>Which deliveries need a wider window? | Vedant Thaker</title><meta name="description" content="Should a Friday dinner rush get the same delivery window as a quiet lunch? I tested that question on 34,791 historical orders in Windowcast."><meta property="og:title" content="Which deliveries need a wider window?"><meta property="og:description" content="Should a Friday dinner rush get the same delivery window as a quiet lunch? I tested that question on 34,791 historical orders in Windowcast.">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142b38;background:#f8f7f3;font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main,header,footer{max-width:1020px;width:90%;margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid #c5d2cf}header a{font-weight:700;text-decoration:none}
@@ -14,5 +14,32 @@ section{padding-top:2rem;margin-bottom:1rem}ul{padding:0;margin:0;list-style:non
 aside{background:#e7efeb;padding:clamp(16px,3vw,28px);max-width:750px;border-radius:10px;margin:2rem 0}aside p{font-size:.97rem;color:#334e54;margin:.7rem 0 0}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.65rem .2rem;border-bottom:1px solid #bdcfca}th:first-child,td:first-child{text-align:left}
 .next{display:block;max-width:750px;margin:2rem 0 1rem;border-top:1px solid #c5d2cf;padding-top:1.4rem}footer{font-size:.95rem;border-top:1px solid #c5d2cf;border-bottom:0;margin-top:3rem}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.tile{min-height:0}.tile span{padding-top:.7rem}th,td{font-size:14px}header,footer{font-size:14px}.intro{padding-top:2.2rem}h1{font-size:2.35rem}}
-</style></head><body><header><a class="brand" href="../">Vedant Thaker</a><div class="links"><a href="https://github.com/VEDANT1602">GitHub</a><a href="https://www.linkedin.com/in/vedant-thaker/">LinkedIn ↗</a></div></header>
-<main><div class="intro"><p class="kicker">Marketplaces and experimentation</p><h1>How to make a pizza look more punctual</h1></div><div class="copy"><p>I built Windowcast to answer a question I have every time I order dinner. How much does a delivery app gain by showing me a wider time window? I took one forecast per order and changed the window around it.</p><p>Across 34,791 historical orders, widening the average window by 7½ minutes put another 16.9% of all deliveries inside it. The delivery times stayed exactly the same. I’d track how long customers have to wait past the upper limit alongside the hit rate.</p></div><aside id="booking"><h2>Deliveries inside the promised window</h2><table><thead><tr><th scope="col">Policy</th><th scope="col">Average window</th><th scope="col">In window</th></tr></thead><tbody><tr><td>Tight</td><td>10.8 min</td><td>34.2%</td></tr><tr><td>Balanced</td><td>16.2 min</td><td>48.7%</td></tr><tr><td>Wide</td><td>23.7 min</td><td>65.6%</td></tr></tbody></table><p>I used February 2015 orders from a public <a href="https://platform.stratascratch.com/data-projects/delivery-duration-prediction">DoorDash exercise</a>. <a href="https://arxiv.org/abs/2612.13759">Zhang and colleagues</a> inspired the comparison. This is an independent historical test.</p></aside><div class="next"><p class="kicker">Next project</p><h2><a href="../ride-switchback/">Same dispatch experiment, different month →</a></h2></div><a href="../#topic-1">More in marketplaces and experimentation</a></main><footer><span>© 2026 Vedant Thaker</span><a href="https://www.linkedin.com/in/vedant-thaker/">Talk to me about the work ↗</a></footer></body></html>
+</style></head><body><header><a class="brand" href="../">Vedant Thaker</a><div class="links"><a href="https://github.com/VEDANT1602">GitHub</a><a href="https://www.linkedin.com/in/vedant-thaker/">LinkedIn</a></div></header>
+<main><div class="intro"><p class="kicker">Marketplaces and experimentation</p><h1>Which deliveries need a wider window?</h1></div>
+<div class="copy">
+  <p>Should a Friday dinner rush get the same delivery window as a quiet lunch? I tested that question on 34,791 historical orders in Windowcast.</p>
+  <p>I kept the predicted arrival time for each order fixed. One policy always showed a 22-minute window. The other used the spread of predicted arrival times at checkout. The wider the spread, the more uncertain the forecast.</p>
+</div>
+<aside id="booking">
+  <h2>Where the four minutes went</h2>
+  <p>I measured how often the delivery arrived inside each window. Both columns use the same orders.</p>
+  <table>
+    <thead><tr><th scope="col">Uncertainty</th><th scope="col">Fixed</th><th scope="col">Adaptive</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Low</th><td>74.1% · 22 min</td><td>65.4% · 18 min</td></tr>
+      <tr><th scope="row">Middle</th><td>67.3% · 22 min</td><td>67.3% · 22 min</td></tr>
+      <tr><th scope="row">High</th><td>55.1% · 22 min</td><td>62.7% · 26 min</td></tr>
+    </tbody>
+  </table>
+  <p>I used 23,600 earlier orders to split forecasts into thirds by the distance between their 25th and 75th percentiles. I tried moving between zero and 16 minutes. Moving four gave the lowest-scoring group its best coverage. I froze those rules before scoring the later orders.</p>
+</aside>
+<div class="copy">
+  <h2>Did it help everyone?</h2>
+  <p>For the 16,281 orders with the highest uncertainty, coverage rose from 55.1% to 62.7%. The share that arrived more than ten minutes after the window closed fell from 14.7% to 12.7%. More predictable orders lost coverage.</p>
+  <p>Across all orders, the adaptive windows covered 491 more deliveries. They also averaged 22.89 minutes because nearly half the orders fell in the high group. I gave the three groups equal weight to compare both policies at a 22-minute average. Coverage slipped from 65.52% to 65.16%, while severe lateness fell from 10.63% to 10.52%.</p>
+  <p>I’d use this approach if improving the weakest group mattered most. I’d test the cost to the other groups on a fresh month before changing the default.</p>
+  <h2>Why width matters</h2>
+  <p>My earlier experiment raised coverage from 48.7% to 65.6% by widening the average window from 16.2 to 23.7 minutes. The food arrived at exactly the same time. That’s why I report width alongside coverage.</p>
+  <p>I used February 2015 orders from a public <a href="https://platform.stratascratch.com/data-projects/delivery-duration-prediction">DoorDash exercise</a>. <a href="https://arxiv.org/abs/2612.13759">Zhang and colleagues</a> inspired the comparison. This is an independent historical replay.</p>
+</div>
+<div class="next"><p class="kicker">Next project</p><h2><a href="../ride-switchback/">Same dispatch experiment, different month →</a></h2></div><a href="../#topic-1">More in marketplaces and experimentation</a></main><footer><span>© 2026 Vedant Thaker</span><a href="https://www.linkedin.com/in/vedant-thaker/">Talk to me about the work</a></footer></body></html>
