@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is there time for a sixth contact? A worked example in ellipse centering | Vedant Thaker</title>
+<meta name="description" content="With a simulated 1.8-second deadline, adding a sixth contact gained 876 successful corrections at 200 ms per touch and lost 920 at 220 ms."><meta name="author" content="Vedant Thaker">
+<meta property="og:title" content="When is there time for a sixth contact? A worked example in ellipse centering"><meta property="og:description" content="With a simulated 1.8-second deadline, adding a sixth contact gained 876 successful corrections at 200 ms per touch and lost 920 at 220 ms.">
+<link rel="canonical" href="https://vedant1602.github.io/research-library/ellipse-centering/"><link rel="stylesheet" href="../research.css">
+<meta name="citation_title" content="When is there time for a sixth contact? A worked example in ellipse centering">
+<meta name="citation_author" content="Thaker, Vedant">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_pdf_url" content="https://vedant1602.github.io/research-library/ellipse-centering/ellipse-centering.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_technical_report_institution" content="Independent researcher">
+<meta name="citation_keywords" content="ellipse fitting, geometry, metrology">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "When is there time for a sixth contact? A worked example in ellipse centering", "headline": "When is there time for a sixth contact? A worked example in ellipse centering", "author": {"@type": "Person", "name": "Vedant Thaker", "url": "https://github.com/VEDANT1602"}, "datePublished": "2026-12-30", "abstract": "A sixth touch can improve an estimated aperture center and still leave too little time for the correction move. For a circular starting region of radius R and a center tolerance ε, an accurate fit can command at most R + ε of travel. This gives a sufficient time budget for any accurate fit. In a numerical illustration with one ellipse and 3,200 translated starts, five touches placed 1,434 centers within 0.25 mm and six placed 2,310 within tolerance. Under one assigned timing model, 200 ms per contact leaves time to reach every accurate six-contact estimate. At 220 ms only 514 of those estimates can be reached.", "url": "https://vedant1602.github.io/research-library/ellipse-centering/", "encoding": {"@type": "MediaObject", "contentUrl": "https://vedant1602.github.io/research-library/ellipse-centering/ellipse-centering.pdf", "encodingFormat": "application/pdf"}, "inLanguage": "en", "keywords": "ellipse fitting, geometry, metrology", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true}</script>
+</head><body>
+<header><a class="brand" href="../../">Vedant Thaker</a><nav aria-label="Main"><a href="../">All papers</a><a href="https://github.com/VEDANT1602">GitHub</a></nav></header>
+<main><article>
+<div class="intro"><p class="label">Worked geometry example</p><h1>When is there time for a sixth contact? A worked example in ellipse centering</h1>
+<p class="by"><a href="https://github.com/VEDANT1602" rel="author">Vedant Thaker</a> · Independent researcher · 30 December 2026</p>
+<div class="row"><a class="button primary" href="ellipse-centering.pdf">Download PDF · 3 pages</a><a href="#contribution">My contribution</a><a href="#cite">Cite this work</a></div></div>
+<div class="abstract"><h2>Abstract</h2><p>A sixth touch can improve an estimated aperture center and still leave too little time for the correction move. For a circular starting region of radius R and a center tolerance ε, an accurate fit can command at most R + ε of travel. This gives a sufficient time budget for any accurate fit. In a numerical illustration with one ellipse and 3,200 translated starts, five touches placed 1,434 centers within 0.25 mm and six placed 2,310 within tolerance. Under one assigned timing model, 200 ms per contact leaves time to reach every accurate six-contact estimate. At 220 ms only 514 of those estimates can be reached.</p></div>
+
+<h2 id="contribution">Contribution and implications</h2>
+<p><strong>What does the extra touch cost?</strong> I chose to compare five and six contacts at the same simulated starts, with separate tests for accuracy and time. At 210 ms per touch, the sixth contact gained 561 timely, accurate corrections and lost 393. The net gain of 168 hides how often the preferred choice changes from one start to another. A physical test would need measured cycle times and a check that the probe can reach both sides.</p>
+<h2>The geometric ambiguity</h2>
+<p>Four axial contacts need not determine an ellipse’s center. The points (−1, 0), (3, 0), (0, −1) and (0, 3) lie on every conic in the family x² + 2bxy + y² − 2x − 2y − 3 = 0, for |b| &lt; 1. Solving its two stationary-point equations gives center (1, 1) at b = 0 and (2/3, 2/3) at b = 1/2. A fifth point in general position determines a noiseless conic up to scale [1]. In a noisy sample, an additional chord endpoint can stabilize the estimate.</p>
+<p>The numerical illustration translates a 7 × 3.5 mm semiaxis ellipse, rotated 35°, to centers drawn uniformly in area from a disk of radius 4.5 mm. Each of eight seeds supplies 400 translations. The horizontal and vertical lines through the origin each intersect the rim twice. The simulated probe uses both intersections on each line, including in the 464 of 3,200 starts where the origin lies outside the ellipse. The calculation assumes access to both sides of each chord. The 45° probe line passes through the point formed by the x coordinate of the measured horizontal chord midpoint and the y coordinate of the measured vertical chord midpoint. One of its endpoints, chosen equiprobably, supplies contact five. Its other endpoint supplies contact six. An independent Gaussian error with 0.12 mm standard deviation perturbs each range coordinate. Both estimates use the same first five contacts and the same ellipse-constrained least-squares fit [2].</p>
+<h2>Accuracy and time are separate conditions</h2>
+<p>For k measured contacts, let eₖ be center error and rₖ the distance from the probe origin to the fitted center. Assign deadline D, fixed overhead t₀, correction speed v and equal contact duration τ. The estimate meets the accuracy and deadline requirements exactly when eₖ ≤ ε and τ ≤ (D − t₀ − rₖ/v)/k. Sorting these per-fixture critical durations among accurate fits gives the count that finishes on time at any proposed τ.</p>
+<p>There is also a bound that can be used before the fitted travel lengths are available. If the true center lies within radius R of the origin, every fit within tolerance obeys rₖ ≤ R + ε by the triangle inequality. Thus τ ≤ [D − t₀ − (R + ε)/v]/k suffices for every accurate fit to finish. It does not ensure an accurate fit. For R = 4.5 mm and ε = 0.25 mm the maximum travel allowance needed by an accurate estimate is 4.75 mm. With D = 1.8 s, t₀ = 0.42 s and v = 30 mm/s, a contact duration at or below 203.6 ms suffices for six touches. All three timing constants are assumptions.</p>
+<figure class="data"><div aria-label="Table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Contact duration</th>
+<th scope="col">Five, accurate and on time</th>
+<th scope="col">Six, accurate and on time</th>
+<th scope="col">Both</th>
+<th scope="col">Five only</th>
+<th scope="col">Six only</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200 ms</td>
+<td>1,434</td>
+<td>2,310</td>
+<td>1,356</td>
+<td>78</td>
+<td>954</td>
+</tr>
+<tr>
+<td>210 ms</td>
+<td>1,434</td>
+<td>1,602</td>
+<td>1,041</td>
+<td>393</td>
+<td>561</td>
+</tr>
+<tr>
+<td>220 ms</td>
+<td>1,434</td>
+<td>514</td>
+<td>382</td>
+<td>1,052</td>
+<td>132</td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 1. Counts refer to the same 3,200 simulated starts in every row. The first row still shows 78 starts where only the five-contact fit succeeded, even though every accurate six-contact fit finished on time.</figcaption></figure>
+
+<p><strong>Worked check.</strong> At 220 ms per touch, how far can a six-contact probe travel under the assumed deadline? The six touches use 1.32 s. Subtracting 0.42 s of overhead from the remaining 0.48 s leaves 0.06 s for travel, or 1.8 mm at the assigned speed. Raising the deadline to 2.1 s increases the allowance to 10.8 mm, beyond the 4.75 mm bound. All 2,310 accurate six-contact fits then qualify. The two methods give the same count of 1,434 near 211.4 ms per contact. This crossover depends on the assumed costs and the distribution of fitted travel lengths.</p>
+<p>Across all starts the median center errors were 0.294 mm for five contacts and 0.139 mm for six. The five-contact fit yielded 63 errors over 10 mm, including one of 2,458 mm. The six-contact fit yielded two errors over 10 mm. The fit constrains the conic to be an ellipse but leaves its center free to lie far outside the starting disk. A fit that minimizes algebraic residuals can therefore be unusable for placement.</p>
+<p>A physical test would need to verify that each rim point is reachable, independently survey the aperture centers, time the touch and correction stages, and evaluate the resulting budget on separate parts. Finite tip size and alignment can change recorded rim coordinates [3]. Seating or insertion would require its own measured outcome.</p>
+<h2>Data and code availability</h2>
+<p>The companion files <code>study/fixtures.csv</code> and <code>study/timing_frontier.csv</code> contain all 3,200 paired simulations and their timing counts. The script <code>study/verify.py</code> checks the conic example and the counts against individual fits.</p>
+<p>The author keeps the study code and supplementary files in a private archive. This edition includes the manuscript only.</p>
+<h2>Author and disclosures</h2>
+<p>Vedant Thaker is the sole author. He chose the paired five- and six-contact comparison and requested that the timing assumption be assessed separately from geometric accuracy. OpenAI Codex assisted with the geometric example, simulation analysis, timing thresholds, the travel bound and drafting.</p>
+<p>OpenAI Codex also assisted with editorial revisions, checks against the archived results and preparation of this edition.</p>
+<p>This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. The author declares no competing interests.</p>
+<h2>References</h2>
+<p class="reference">[1] R. Hartley and A. Zisserman. Multiple View Geometry in Computer Vision, 2nd ed. Cambridge University Press, 2004, §2.2.3, p. 31. <a href="https://doi.org/10.1017/CBO9780511811685">https://doi.org/10.1017/CBO9780511811685</a></p>
+<p class="reference">[2] A. Fitzgibbon, M. Pilu and R. B. Fisher. Direct least square fitting of ellipses. IEEE Transactions on Pattern Analysis and Machine Intelligence 21(5), 476–480, 1999. <a href="https://doi.org/10.1109/34.765658">https://doi.org/10.1109/34.765658</a></p>
+<p class="reference">[3] J. Stone, B. Muralikrishnan and C. Sahay. Geometric effects when measuring small holes with micro contact probes. Journal of Research of the National Institute of Standards and Technology 116(2), 573–587, 2011. <a href="https://doi.org/10.6028/jres.116.006">https://doi.org/10.6028/jres.116.006</a></p>
+
+<div class="rights" id="cite"><h2>Suggested citation</h2><p>Thaker, Vedant (2026). <i>When is there time for a sixth contact? A worked example in ellipse centering</i>. Worked geometry example. Author edition, 30 December. <a href="https://vedant1602.github.io/research-library/ellipse-centering/">https://vedant1602.github.io/research-library/ellipse-centering/</a></p><p>Self-published by the author. No peer review is claimed. Original text and figures are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Third-party material retains its original terms.</p>
+<a href="../">Back to all research papers</a></div></article></main>
+<footer><span>© 2026 Vedant Thaker</span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 for original text and figures</a> <a href="https://github.com/VEDANT1602">Author profile</a></footer></body></html>

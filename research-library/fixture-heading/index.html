@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marker spacing and temporal smoothing in two-point fixture heading estimates | Vedant Thaker</title>
+<meta name="description" content="Across 32 held-out stops, tripling the marker spacing reduced mean disagreement with a robot-based heading reference from 0.377° to 0.140°."><meta name="author" content="Vedant Thaker">
+<meta property="og:title" content="Marker spacing and temporal smoothing in two-point fixture heading estimates"><meta property="og:description" content="Across 32 held-out stops, tripling the marker spacing reduced mean disagreement with a robot-based heading reference from 0.377° to 0.140°.">
+<link rel="canonical" href="https://vedant1602.github.io/research-library/fixture-heading/"><link rel="stylesheet" href="../research.css">
+<meta name="citation_title" content="Marker spacing and temporal smoothing in two-point fixture heading estimates">
+<meta name="citation_author" content="Thaker, Vedant">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_pdf_url" content="https://vedant1602.github.io/research-library/fixture-heading/fixture-heading.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_technical_report_institution" content="Independent researcher">
+<meta name="citation_keywords" content="robot vision, pose estimation, calibration">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Marker spacing and temporal smoothing in two-point fixture heading estimates", "headline": "Marker spacing and temporal smoothing in two-point fixture heading estimates", "author": {"@type": "Person", "name": "Vedant Thaker", "url": "https://github.com/VEDANT1602"}, "datePublished": "2026-12-30", "abstract": "The apparent heading of a checkerboard row can be estimated from either two adjacent corners or a wider pair in the same image. On a Denso robot with a Sony camera, extending the span from 28.5 to 85.5 mm reduced mean absolute disagreement with a robot-pose reference from 0.377° to 0.140°. The wider pair improved on the shorter one at 25 of 32 held-out stops. An optical reference fitted to the other board rows favored the wider pair at 26 stops. Extending the span to 199.5 mm yielded a smaller mean gain, about 0.03° against either reference. At 28.5 mm, changing references reversed the ranking of raw and statically smoothed headings. For this rig the reference choice preserved the spacing result and changed the smoothing decision.", "url": "https://vedant1602.github.io/research-library/fixture-heading/", "encoding": {"@type": "MediaObject", "contentUrl": "https://vedant1602.github.io/research-library/fixture-heading/fixture-heading.pdf", "encodingFormat": "application/pdf"}, "inLanguage": "en", "keywords": "robot vision, pose estimation, calibration", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true}</script>
+</head><body>
+<header><a class="brand" href="../../">Vedant Thaker</a><nav aria-label="Main"><a href="../">All papers</a><a href="https://github.com/VEDANT1602">GitHub</a></nav></header>
+<main><article>
+<div class="intro"><p class="label">Robot-camera measurement report</p><h1>Marker spacing and temporal smoothing in two-point fixture heading estimates</h1>
+<p class="by"><a href="https://github.com/VEDANT1602" rel="author">Vedant Thaker</a> · Independent researcher · 30 December 2026</p>
+<div class="row"><a class="button primary" href="fixture-heading.pdf">Download PDF · 4 pages</a><a href="#contribution">My contribution</a><a href="#cite">Cite this work</a></div></div>
+<div class="abstract"><h2>Abstract</h2><p>The apparent heading of a checkerboard row can be estimated from either two adjacent corners or a wider pair in the same image. On a Denso robot with a Sony camera, extending the span from 28.5 to 85.5 mm reduced mean absolute disagreement with a robot-pose reference from 0.377° to 0.140°. The wider pair improved on the shorter one at 25 of 32 held-out stops. An optical reference fitted to the other board rows favored the wider pair at 26 stops. Extending the span to 199.5 mm yielded a smaller mean gain, about 0.03° against either reference. At 28.5 mm, changing references reversed the ranking of raw and statically smoothed headings. For this rig the reference choice preserved the spacing result and changed the smoothing decision.</p></div>
+
+<h2 id="contribution">Contribution and implications</h2>
+<p><strong>Which improvement survives a change of reference?</strong> I asked how much the choice of reference could change a recommendation about camera tracking. The first 57 mm of added marker spacing reduced mean disagreement by 0.237° against the robot reference. The next 114 mm reduced it by only 0.028°. Both references favored wider spacing, but they disagreed on smoothing at the shortest span. On this rig, spacing is the better first variable to test.</p>
+<h2>Projected heading on a calibration board</h2>
+<p>A fixture registered from two marks may be used to place a tool well beyond them. A heading error of one degree swings a target 36 mm from the midpoint by about 0.63 mm. Fiducial localization and target-registration error are distinct quantities [1]. Here the measured quantity is the projected direction of a marker pair on the board. The question is whether the same-image spacing comparison and the ranking of smoothing methods survive a change in the reference heading.</p>
+<p>For two planar points observed a distance B apart in the same coordinate frame, independent isotropic localization errors of standard deviation σ give a first-order angular variance of 2σ²/B². In an image B is the projected separation in pixels. Foreshortening, distortion and correlated errors can break inverse scaling with physical board spacing. The midpoint and full observed heading are the equal-weight rigid fit. A tracker can reduce noise if neighboring poses have similar yaw, but a fixture arriving with a new yaw inherits an error from its predecessor. All three spacings can be evaluated on the same held-out images, so changing spacing keeps the robot pose and camera view fixed. Each span uses a different pair of corner locations, which also changes which localization errors enter the estimate.</p>
+<h2>Two references for the same 32 stops</h2>
+<p>Tabb and Ahmad Yousef studied camera–robot calibration from measured robot poses and images [2]. Tabb’s public dataset DS1 records 88 stops of a Denso VS-6577GM-B arm with a Sony camera, 640 × 480 pixels, and a checkerboard with 28.5 mm spacing [3]. On the third row of the six-row grid, the three corner pairs spanned one, three or seven cells. The pairs shared a physical midpoint and used columns 4 and 5, 3 and 6, or 1 and 8, respectively, counting from one. The endpoint is the axial heading of the projected segment in the image plane.</p>
+<p>Frame numbers were grouped in eleven consecutive blocks of eight. Zero-indexed blocks 2, 5, 8 and 10 were withheld. The remaining 56 stops provided camera intrinsics, distortion, two fixed rigid transforms, and estimator weights. The two transforms map the observed robot pose and the known board grid into the camera frame. Their fit minimizes corner reprojection error over training images. For a held-out stop, projecting its robot pose and known marker coordinates gives the reference without using any pixels from that stop. Its fixed calibration still shares the camera and board with the observations under test.</p>
+<p>Full-board reprojection RMS was 1.60 px on the 56 fitting stops and 1.69 px on the 32 test stops. A common pixel shift affects a pair’s midpoint but leaves its heading unchanged, so neither RMS is itself an angular uncertainty. To measure calibration sensitivity in degrees, the analysis separately omitted each of the seven training blocks. Each calibration refit estimated camera intrinsics, distortion and both rigid transforms on the remaining 48 stops. Every fit predicted the same 32 withheld stops. The mean absolute shift from the full-fit reference was 0.026° at each span. Across the seven fits, the one-cell mean shift ranged from 0.011° to 0.042°. The seven refits share training images. The spread measures sensitivity to the omitted block.</p>
+<p>For a second reference, the optical procedure estimated board pose separately in each held-out image using the 40 corners outside the tested row. It projected the known row through that pose with the original training intrinsics. This reference uses neither the robot at that stop nor either marker used to measure heading. Shared lens calibration, board geometry and within-image errors can still affect both reference routes. They disagreed by 0.074° on average across held-out stops at each span. A calibrated rotary stage or independently surveyed poses would be needed to measure absolute reference error.</p>
+<h2>Paired spacing differences and filter rankings</h2>
+<p>The raw estimator uses the angle of the vector between the two observed corners. The static estimator shrinks it toward the mean training heading, using the weight minimizing training squared axial error. The sequence estimator uses a scalar Kalman update [4]. Its measurement variance and marginal heading spread come from the training residuals and reference headings. Lag-one persistence is fitted on consecutive training stops. A second tracker fixes lag-one persistence at 0.95. All tracks restart at the first stop of a disjoint test block. Angles are compared modulo 180°.</p>
+<p>At one-cell spacing, fitted tracking reduced mean absolute disagreement with the robot reference by 0.0033° across all stops. It improved two blocks and worsened two. Widening from one to three cells improved all four blocks by 0.055° to 0.544°. Using the other 40 corners as the reference, mean absolute raw disagreements at one, three and seven cells were 0.390°, 0.110° and 0.081°. Omitting a training block gave raw-to-robot errors of 0.351–0.405°, 0.131–0.153° and 0.091–0.132°, respectively. The short-to-medium gain survived the reference choices. At 28.5 mm the filter ranking depended on the reference. Static shrinkage increased error from 0.377° to 0.393° against the robot estimate, but reduced it from 0.390° to 0.371° against the optical estimate.</p>
+<figure class="data"><div aria-label="Table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Span (mm)</th>
+<th scope="col">Raw</th>
+<th scope="col">Static</th>
+<th scope="col">Fitted tracker</th>
+<th scope="col">Tracker, ϕ = 0.95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28.5</td>
+<td>0.377</td>
+<td>0.393</td>
+<td>0.373</td>
+<td>0.463</td>
+</tr>
+<tr>
+<td>85.5</td>
+<td>0.140</td>
+<td>0.143</td>
+<td>0.145</td>
+<td>0.173</td>
+</tr>
+<tr>
+<td>199.5</td>
+<td>0.111</td>
+<td>0.111</td>
+<td>0.115</td>
+<td>0.130</td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 1. Mean absolute disagreement with the robot-pose reference in degrees across the same 32 held-out stops. At 199.5 mm the fitted static estimator gave full weight to the observed heading, so it reproduced the raw estimate. The supplementary tables give 90th percentiles and individual stop errors.</figcaption></figure>
+
+<p>Increasing the span from 85.5 to 199.5 mm reduced mean disagreement by 0.0283° against the robot reference and 0.0292° against the optical reference. Both gains had the same sign in every held-out block. At 199.5 mm the references themselves differed by 0.0738°, or 66% of the 0.1114° raw-to-robot disagreement. This ratio compares magnitudes. Without independently measured headings, it cannot partition the error between the references and the marker pair.</p>
+<p>Scaling the three-cell robot-reference error purely by inverse span predicts 0.060° at seven cells (0.140° × 3/7); the observed error was 0.111°. The optical comparison also exceeded its inverse-span extrapolation, 0.081° versus 0.047°. Reference disagreement is one plausible contribution to a nonvanishing error floor. Three spans on one rig cannot identify a limiting floor or establish an optimum beyond 199.5 mm.</p>
+<p>Table 2 reports the comparisons within each stop. The short-to-medium improvement was large in block 5 and smaller in block 10. A mean gain in all four blocks still allows individual stops to favor the shorter pair.</p>
+<figure class="data"><div aria-label="Table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Span increase (mm)</th>
+<th scope="col">Mean gain (°)</th>
+<th scope="col">Median gain (°)</th>
+<th scope="col">Stops improved / 32</th>
+<th scope="col">Range of the four block means (°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robot pose</td>
+<td>28.5 to 85.5</td>
+<td>0.237</td>
+<td>0.095</td>
+<td>25</td>
+<td>0.055 to 0.544</td>
+</tr>
+<tr>
+<td>Other board rows</td>
+<td>28.5 to 85.5</td>
+<td>0.279</td>
+<td>0.298</td>
+<td>26</td>
+<td>0.171 to 0.551</td>
+</tr>
+<tr>
+<td>Robot pose</td>
+<td>85.5 to 199.5</td>
+<td>0.028</td>
+<td>0.021</td>
+<td>19</td>
+<td>0.007 to 0.057</td>
+</tr>
+<tr>
+<td>Other board rows</td>
+<td>85.5 to 199.5</td>
+<td>0.029</td>
+<td>0.044</td>
+<td>21</td>
+<td>0.015 to 0.047</td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 2. Gain is the absolute angular disagreement of the shorter pair minus that of the longer pair at the same stop. Differences use the unrounded observations. Each block contains eight consecutive stops on this rig.</figcaption></figure>
+
+<h2>Measurement limits</h2>
+<p>The optical reference shares image conditions with the measured pair. The robot reference shares its fitted camera calibration. Agreement between the two comparisons strengthens the observed spacing result on this board, but neither reference measures absolute projected heading independently. Distinguishing a small smoothing gain from reference error requires independently surveyed board poses or a calibrated angular stage, with mount alignment and projection into the image plane included in the uncertainty budget.</p>
+<p>The physical sequence ends at image acquisition. It records no tool placement, deadline or retry. The separate simulation in the supplement uses an assigned 12 mm marker spacing for its main comparison, below the 28.5 mm physical minimum. Its 0.032 mm mean tracking gain over static shrinkage applies to the specified heavy-tailed switching model. The assigned cycle times provide no estimate of workstation throughput.</p>
+<h2>Data and code availability</h2>
+<p>The study files provide the calibration and refit scripts, per-stop robot and optical discrepancies, simulation parameters and derived tables. In <code>study/</code>, run <code>python verify.py</code> to reproduce both physical tables from the archived stop-level results. To regenerate them from images and poses, follow <code>study/README.md</code> and use the identified USDA DS1 archive [3].</p>
+<p>The author keeps the study code and supplementary files in a private archive. This edition includes the manuscript only.</p>
+<h2>Author and disclosures</h2>
+<p>Vedant Thaker is the sole author. He set the fixture-heading question, identified the risk of testing a tracker under its own assumed dynamics and requested a check on reference-heading error. OpenAI Codex assisted with processing the public robot-pose benchmark, implementing the calibration refits, optical reference and filter comparisons, and drafting the results. The paired stop summaries and their verification also used this assistance.</p>
+<p>OpenAI Codex also assisted with editorial revisions, checks against the archived results and preparation of this edition.</p>
+<p>This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. The author declares no competing interests.</p>
+<h2>References</h2>
+<p class="reference">[1] J. M. Fitzpatrick, J. B. West and C. R. Maurer Jr. Predicting error in rigid-body point-based registration. IEEE Transactions on Medical Imaging 17, 694–702 (1998). <a href="https://doi.org/10.1109/42.736021">https://doi.org/10.1109/42.736021</a></p>
+<p class="reference">[2] A. Tabb and K. M. Ahmad Yousef. Solving the robot-world hand-eye(s) calibration problem with iterative methods. Machine Vision and Applications 28(5–6), 569–590 (2017). <a href="https://doi.org/10.1007/s00138-017-0841-7">https://doi.org/10.1007/s00138-017-0841-7</a></p>
+<p class="reference">[3] A. Tabb. Data from: Solving the Robot-World Hand-Eye(s) Calibration Problem with Iterative Methods. Ag Data Commons, dataset DS1 (2022). <a href="https://doi.org/10.15482/USDA.ADC/1340592">https://doi.org/10.15482/USDA.ADC/1340592</a>. DS1 download: <a href="https://ndownloader.figshare.com/files/44531195">https://ndownloader.figshare.com/files/44531195</a></p>
+<p class="reference">[4] R. E. Kalman. A new approach to linear filtering and prediction problems. Journal of Basic Engineering 82, 35–45 (1960). <a href="https://doi.org/10.1115/1.3662552">https://doi.org/10.1115/1.3662552</a></p>
+
+<div class="rights" id="cite"><h2>Suggested citation</h2><p>Thaker, Vedant (2026). <i>Marker spacing and temporal smoothing in two-point fixture heading estimates</i>. Robot-camera measurement report. Author edition, 30 December. <a href="https://vedant1602.github.io/research-library/fixture-heading/">https://vedant1602.github.io/research-library/fixture-heading/</a></p><p>Self-published by the author. No peer review is claimed. Original text and figures are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Third-party material retains its original terms.</p>
+<a href="../">Back to all research papers</a></div></article></main>
+<footer><span>© 2026 Vedant Thaker</span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 for original text and figures</a> <a href="https://github.com/VEDANT1602">Author profile</a></footer></body></html>

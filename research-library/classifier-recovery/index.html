@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the candidate catalog changes the recovery of a missing classifier score | Vedant Thaker</title>
+<meta name="description" content="Expanding the catalog reduced the number of reports that pinned down an AUC within a 0.02 range from 1,110 to 792 out of the same 2,688 reports."><meta name="author" content="Vedant Thaker">
+<meta property="og:title" content="How the candidate catalog changes the recovery of a missing classifier score"><meta property="og:description" content="Expanding the catalog reduced the number of reports that pinned down an AUC within a 0.02 range from 1,110 to 792 out of the same 2,688 reports.">
+<link rel="canonical" href="https://vedant1602.github.io/research-library/classifier-recovery/"><link rel="stylesheet" href="../research.css">
+<meta name="citation_title" content="How the candidate catalog changes the recovery of a missing classifier score">
+<meta name="citation_author" content="Thaker, Vedant">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_pdf_url" content="https://vedant1602.github.io/research-library/classifier-recovery/classifier-recovery.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_technical_report_institution" content="Independent researcher">
+<meta name="citation_keywords" content="OpenML, reproducibility, AUC">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "How the candidate catalog changes the recovery of a missing classifier score", "headline": "How the candidate catalog changes the recovery of a missing classifier score", "author": {"@type": "Person", "name": "Vedant Thaker", "url": "https://github.com/VEDANT1602"}, "datePublished": "2026-12-30", "abstract": "A printed accuracy and Cohen’s kappa can match several archived classifier runs with different areas under the ROC curve (AUC). For a fixed report, the range of compatible AUCs can stay the same or widen as more candidates enter the search. The empirical question is how many reports lose a useful numerical bound. Across seven OpenML tasks, expanding the search from 384 to 1,536 candidates per task removed the ±0.01 guarantee for 318 of 1,110 initially covered reports at coarse rounding (28.65%) and 582 of 2,216 at finer rounding (26.26%). The 2,688 target reports stayed fixed. Four named classifiers were refitted on the published credit-g folds. Two had identical accuracy (0.700) and kappa (0), yet their six-decimal AUCs were 0.500000 and 0.759483. The catalog counts measure ambiguity within four retrieved pages per task. The refits show how that ambiguity arose for one pair of workflows.", "url": "https://vedant1602.github.io/research-library/classifier-recovery/", "encoding": {"@type": "MediaObject", "contentUrl": "https://vedant1602.github.io/research-library/classifier-recovery/classifier-recovery.pdf", "encodingFormat": "application/pdf"}, "inLanguage": "en", "keywords": "OpenML, reproducibility, AUC", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true}</script>
+</head><body>
+<header><a class="brand" href="../../">Vedant Thaker</a><nav aria-label="Main"><a href="../">All papers</a><a href="https://github.com/VEDANT1602">GitHub</a></nav></header>
+<main><article>
+<div class="intro"><p class="label">Reproducibility study</p><h1>How the candidate catalog changes the recovery of a missing classifier score</h1>
+<p class="by"><a href="https://github.com/VEDANT1602" rel="author">Vedant Thaker</a> · Independent researcher · 30 December 2026</p>
+<div class="row"><a class="button primary" href="classifier-recovery.pdf">Download PDF · 4 pages</a><a href="#contribution">My contribution</a><a href="#cite">Cite this work</a></div></div>
+<div class="abstract"><h2>Abstract</h2><p>A printed accuracy and Cohen’s kappa can match several archived classifier runs with different areas under the ROC curve (AUC). For a fixed report, the range of compatible AUCs can stay the same or widen as more candidates enter the search. The empirical question is how many reports lose a useful numerical bound. Across seven OpenML tasks, expanding the search from 384 to 1,536 candidates per task removed the ±0.01 guarantee for 318 of 1,110 initially covered reports at coarse rounding (28.65%) and 582 of 2,216 at finer rounding (26.26%). The 2,688 target reports stayed fixed. Four named classifiers were refitted on the published credit-g folds. Two had identical accuracy (0.700) and kappa (0), yet their six-decimal AUCs were 0.500000 and 0.759483. The catalog counts measure ambiguity within four retrieved pages per task. The refits show how that ambiguity arose for one pair of workflows.</p></div>
+
+<h2 id="contribution">Contribution and implications</h2>
+<p><strong>Can a narrow score range identify the experiment?</strong> I asked whether the metrics in a published table can recover a missing AUC. Of 1,634 finely rounded reports that constrained AUC to within ±0.01 in the expanded catalog, 1,472 still matched multiple runs. A reviewer could recover a useful score range and still choose the wrong workflow to reproduce. Preserve the run identifier, folds and prediction precision with the score.</p>
+<h2>A bound for a report with a missing AUC</h2>
+<p>Accuracy and kappa summarize classified labels. AUC also depends on how a classifier ranks examples [1]. OpenML assigns an identifier to each run and links that run to its task and workflow implementation, called a flow [2]. Suppressing the run identifier leaves a practical question: if several runs agree with a printed row, do their archived AUCs at least agree to the required precision?</p>
+<p>For each report, group all same-task candidates that agree on the visible fields after decimal rounding, with ties rounded to even and signed zeros treated equally. Write L and H for the smallest and largest compatible AUC. A single estimate can lie within 0.01 of every candidate exactly when H − L ≤ 0.02. If the condition holds, the midpoint works. If it fails, the two endpoints themselves cannot both lie within 0.01 of any one estimate. The specified tolerance refers to the precision of reconstruction. A unique-run match is a separate event.</p>
+<p>Adding candidate runs can only expand a group’s AUC range, provided the original reports remain fixed. This gives a direct test of apparent recovery: hold the reported rows and their rounding unchanged, add public runs that a reader could also have found, and count which guarantees disappear.</p>
+<h2>Catalog and sampling order</h2>
+<p>The study covers seven OpenML classification tasks: kr-vs-kp (3), letter (6), mfeat-factors (12), cmc (23), optdigits (28), credit-g (31) and diabetes (37). Retrieval records for excluded requests accompany the study files. For each completed task, we downloaded accuracy, kappa and AUC evaluations, joined by run ID, and checked task, flow, finiteness and score ranges. OpenML’s evaluation interface supports task filters, page limits and offsets [3].</p>
+<p>The first 384 records per metric and task gave 2,688 target reports. To test their dependence on the candidate set, we added three disjoint 384-entry pages per metric and task, at offsets 384, 1,536 and 3,072. All 384 runs joined across the three metrics on each page. The expanded catalog contained 10,752 distinct runs and 241 distinct flows. Candidates are restricted to the report’s task. Each target’s own run is present in both candidate sets, so the search measures ambiguity among matches and excludes the problem of an absent source run. These fixed offsets provide extra competitors while preserving the target population. They are a convenience sample of archive pages. Runs at intervening and later offsets can further reduce fixed-report coverage.</p>
+<p>The ordering clusters workflows. The four page positions across tasks contained 180, 57, 3 and 16 distinct flows respectively. Flow 2228 accounted for 1,204 of the 2,688 first-page runs (44.79%) and 1,764 of the 10,752 pooled runs (16.41%). Treating all runs as independent draws from a population of algorithms would give misleading precision.</p>
+<h2>Coverage as the candidate set grows</h2>
+<figure class="data"><div aria-label="Table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Visible fields</th>
+<th scope="col">First 2,688 reports, first-page candidates</th>
+<th scope="col">Same reports, expanded candidates</th>
+<th scope="col">All 10,752 reports, expanded candidates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy, 1 percentage point</td>
+<td>1,066 (39.66%)</td>
+<td>782 (29.09%)</td>
+<td>3,167 (29.45%)</td>
+</tr>
+<tr>
+<td>Same accuracy + kappa to 0.1</td>
+<td>1,110 (41.29%)</td>
+<td>792 (29.46%)</td>
+<td>3,192 (29.69%)</td>
+</tr>
+<tr>
+<td>Accuracy, 0.1 percentage point</td>
+<td>1,721 (64.03%)</td>
+<td>1,207 (44.90%)</td>
+<td>4,925 (45.81%)</td>
+</tr>
+<tr>
+<td>Same accuracy + kappa to 0.01</td>
+<td>2,216 (82.44%)</td>
+<td>1,634 (60.79%)</td>
+<td>6,706 (62.37%)</td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 1. Reports for which the full range of same-task compatible archived AUC values spans at most 0.02. The first two columns hold every reported run fixed. The last column also changes the target population. Each task has equal weight within a column.</figcaption></figure>
+
+<p>The direction of the change follows from nesting the candidate sets. Its magnitude depends on which new runs were found. Of the 1,110 reports initially covered by the coarse pair, 318 (28.65%) lost coverage. Of the 2,216 covered by the finer pair, 582 (26.26%) lost coverage. For the original targets, adding coarse kappa covered only 10 additional cases after expanding the search (792 versus 782). Even the fine report identified a unique run for only 162 of the original targets in the expanded catalog, although it constrained AUC for 1,634. On credit-g, for example, runs 256 and 578244 each have archived accuracy 0.700000 and kappa 0.000000, but their AUCs are 0.500000 and 0.759483. Printing those label metrics at their archived precision leaves the 0.259483 difference unresolved.</p>
+<p>A post hoc check removed the most frequent flow, 2228, from both targets and candidates. Among the 1,484 remaining targets, expanding the catalog reduced coarse two-field coverage from 638 to 320, a loss of 318. Fine two-field coverage fell from 1,201 to 967, a loss of 234. The original fine loss of 582 therefore depends strongly on catalog composition. Removing a flow changes both who is evaluated and which competing scores remain, so these differences cannot be attributed to the flow alone.</p>
+<p>To isolate page composition at a fixed size, we also formed 200 catalogs by sampling 384 of the 1,536 retrieved runs uniformly without replacement within each task. In this sensitivity check each draw supplied its own target reports and candidates. Coarse two-field coverage ranged from 967 to 1,250 of 2,688 (35.97–46.50%). Fine two-field coverage ranged from 1,952 to 2,287 (72.62–85.08%). These ranges describe the specified draws from the observed pages. They do not estimate uncertainty over the entire archive.</p>
+<h2>Refitting the credit-g pair and two comparison models</h2>
+<p>We refitted ZeroR (run 256) and locally weighted decision stumps (run 578244) because they give the printed-score collision above. Two additional flows on the same task, OneR and a pruning tree (REPTree), checked the procedure on models that predict both classes. For each run we used its published class and options, the Weka release identified by its flow, and the ten train/test partitions from OpenML task 31 [4]. Each of the forty fits used 900 training rows, in the supplied order, and predicted 100 held-out rows with the outcome masked. Each run had one out-of-fold prediction per original example. The archived predictions entered the comparison only after fitting.</p>
+<figure class="data"><div aria-label="Table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Run</th>
+<th scope="col">Workflow</th>
+<th scope="col">Refit accuracy</th>
+<th scope="col">Refit kappa</th>
+<th scope="col">Refit AUC, full precision</th>
+<th scope="col">Refit AUC, six-decimal probabilities</th>
+<th scope="col">Archived AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>256</td>
+<td>ZeroR</td>
+<td>0.700</td>
+<td>0.000</td>
+<td>0.500000</td>
+<td>0.500000</td>
+<td>0.500000</td>
+</tr>
+<tr>
+<td>578244</td>
+<td>Locally weighted decision stump</td>
+<td>0.700</td>
+<td>0.000</td>
+<td>0.759486</td>
+<td>0.759483</td>
+<td>0.759483</td>
+</tr>
+<tr>
+<td>51</td>
+<td>OneR</td>
+<td>0.663</td>
+<td>0.067</td>
+<td>0.528810</td>
+<td>0.528810</td>
+<td>0.528810</td>
+</tr>
+<tr>
+<td>71</td>
+<td>REPTree</td>
+<td>0.701</td>
+<td>0.230</td>
+<td>0.714648</td>
+<td>0.714648</td>
+<td>0.714648</td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 2. Pooled out-of-fold binary AUC gives tied positive–negative pairs half credit. The two refit AUC columns differ only in the precision of the probabilities being ranked.</figcaption></figure>
+
+<p>Across the four refits, all 4,000 predicted class labels matched the corresponding archived predictions. Accuracy in Table 2 measures agreement with the observed outcomes. Every refit probability for the “good” class was within half a unit of the archive’s sixth decimal place. Both collision runs classified every row as “good.” ZeroR produced the same class probability for every row, whereas local weighting assigned different probabilities within the same predicted class. The second model therefore recovered a ranking that its reported accuracy and kappa could not reveal. Rounding its probabilities to the exported precision changed a few ties and reproduced the archived AUC to six decimal places.</p>
+<h2>Records needed to reproduce a score</h2>
+<p>Preserving a run ID identifies which workflow to refit. Reproducing the last digits of a pooled AUC can also require the original folds, prediction precision and aggregation convention. A separate check on stored predictions for binary run 28 and multiclass run 73 reproduced the six-decimal AUC by pooling observations; averaging fold AUCs gave different values. The multiclass check used class-frequency-weighted one-vs-rest AUC. Those two checks and the four refits cover named runs. The four refits use one dataset and overlapping test examples, and the workflow choices were retrospective. No blinded participant reconstructed a run from a masked report, so these results cannot estimate analyst success.</p>
+<h2>Data and code availability</h2>
+<p>The private supplement contains the catalog of metric values, flow and run identifiers, source URLs and response hashes, join counts and precision calculations. It includes the seeds and outputs for the fixed-size catalog draws and the source hashes, Weka settings, fitting code and aggregate prediction checks for the four model reruns.</p>
+<p>The author keeps the study code and supplementary files in a private archive. This edition includes the manuscript only.</p>
+<h2>Author and disclosures</h2>
+<p>Vedant Thaker is the sole author and set the research question. OpenAI Codex assisted with the catalog comparisons, classifier refits, source checks and drafting.</p>
+<p>OpenAI Codex also assisted with editorial revisions, checks against the archived results and preparation of this edition.</p>
+<p>This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. The author declares no competing interests.</p>
+<h2>References</h2>
+<p class="reference">[1] T. Fawcett. An introduction to ROC analysis. Pattern Recognition Letters 27, 861–874 (2006). <a href="https://doi.org/10.1016/j.patrec.2005.10.010">https://doi.org/10.1016/j.patrec.2005.10.010</a></p>
+<p class="reference">[2] J. Vanschoren, J. N. van Rijn and B. Bischl. Taking machine learning research online with OpenML. Proceedings of Machine Learning Research 41, 1–4 (2015). <a href="https://proceedings.mlr.press/v41/vanschoren15.pdf">https://proceedings.mlr.press/v41/vanschoren15.pdf</a></p>
+<p class="reference">[3] OpenML. Documentation for list_evaluations, the task-filtered run-evaluation interface. <a href="https://openml.github.io/openml-python/main/generated/openml.evaluations.list_evaluations.html">https://openml.github.io/openml-python/main/generated/openml.evaluations.list_evaluations.html</a></p>
+<p class="reference">[4] OpenML. German Credit classification task 31, official ten-fold partitions and run metadata. <a href="https://www.openml.org/t/31">Task and folds</a> · <a href="https://www.openml.org/r/256">ZeroR run 256</a> · <a href="https://www.openml.org/r/578244">Locally weighted run 578244</a>.</p>
+
+<div class="rights" id="cite"><h2>Suggested citation</h2><p>Thaker, Vedant (2026). <i>How the candidate catalog changes the recovery of a missing classifier score</i>. Reproducibility study. Author edition, 30 December. <a href="https://vedant1602.github.io/research-library/classifier-recovery/">https://vedant1602.github.io/research-library/classifier-recovery/</a></p><p>Self-published by the author. No peer review is claimed. Original text and figures are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Third-party material retains its original terms.</p>
+<a href="../">Back to all research papers</a></div></article></main>
+<footer><span>© 2026 Vedant Thaker</span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 for original text and figures</a> <a href="https://github.com/VEDANT1602">Author profile</a></footer></body></html>

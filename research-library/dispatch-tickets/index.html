@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A two-station dispatch example with a shared ten-ticket batch | Vedant Thaker</title>
+<meta name="description" content="Shuffling a single batch made two fetches the best plan. With separate queues, two empty visits won under the same payoffs."><meta name="author" content="Vedant Thaker">
+<meta property="og:title" content="A two-station dispatch example with a shared ten-ticket batch"><meta property="og:description" content="Shuffling a single batch made two fetches the best plan. With separate queues, two empty visits won under the same payoffs.">
+<link rel="canonical" href="https://vedant1602.github.io/research-library/dispatch-tickets/"><link rel="stylesheet" href="../research.css">
+<meta name="citation_title" content="A two-station dispatch example with a shared ten-ticket batch">
+<meta name="citation_author" content="Thaker, Vedant">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_pdf_url" content="https://vedant1602.github.io/research-library/dispatch-tickets/dispatch-tickets.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_technical_report_institution" content="Independent researcher">
+<meta name="citation_keywords" content="dispatch, robust optimization, teaching">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "A two-station dispatch example with a shared ten-ticket batch", "headline": "A two-station dispatch example with a shared ten-ticket batch", "author": {"@type": "Person", "name": "Vedant Thaker", "url": "https://github.com/VEDANT1602"}, "datePublished": "2026-12-30", "abstract": "Two stations each choose whether to fetch a parcel before they see a ticket. The same four plans have different winners depending on how the tickets reach the stations. With the stated payoffs, a uniform shuffle of one batch favors fetching a different product at each station. If separate queues allow the most unfavorable mix at both stations, two empty dock visits win. This example lets a reader select an uncertainty set from an assignment rule, calculate a worst-case expectation and distinguish that expectation from the chance of fulfilling both orders.", "url": "https://vedant1602.github.io/research-library/dispatch-tickets/", "encoding": {"@type": "MediaObject", "contentUrl": "https://vedant1602.github.io/research-library/dispatch-tickets/dispatch-tickets.pdf", "encodingFormat": "application/pdf"}, "inLanguage": "en", "keywords": "dispatch, robust optimization, teaching", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true}</script>
+</head><body>
+<header><a class="brand" href="../../">Vedant Thaker</a><nav aria-label="Main"><a href="../">All papers</a><a href="https://github.com/VEDANT1602">GitHub</a></nav></header>
+<main><article>
+<div class="intro"><p class="label">Teaching note</p><h1>A two-station dispatch example with a shared ten-ticket batch</h1>
+<p class="by"><a href="https://github.com/VEDANT1602" rel="author">Vedant Thaker</a> · Independent researcher · 30 December 2026</p>
+<div class="row"><a class="button primary" href="dispatch-tickets.pdf">Download PDF · 3 pages</a><a href="#contribution">My contribution</a><a href="#cite">Cite this work</a></div></div>
+<div class="abstract"><h2>Abstract</h2><p>Two stations each choose whether to fetch a parcel before they see a ticket. The same four plans have different winners depending on how the tickets reach the stations. With the stated payoffs, a uniform shuffle of one batch favors fetching a different product at each station. If separate queues allow the most unfavorable mix at both stations, two empty dock visits win. This example lets a reader select an uncertainty set from an assignment rule, calculate a worst-case expectation and distinguish that expectation from the chance of fulfilling both orders.</p></div>
+
+<h2 id="contribution">Contribution and implications</h2>
+<p><strong>Which bad outcomes can occur together?</strong> I used two stations to isolate what the dispatch rule allows. The worst expected score per station for fetching both products rises by 0.320 when the tickets come from one shuffle. A shortage of A then makes B more plentiful. Before assigning each station its own worst case, check whether a single batch could produce both ticket mixes.</p>
+<h2>Set the assignment rule before choosing the routes</h2>
+<p>A batch contains ten tickets. Between one and nine request stock-keeping unit A, and the rest request B. A controller prepositions one robot at each station before either sees a ticket. Station 1 can fetch A, station 2 can fetch B, and either can make an empty dock visit. An empty visit takes one step and a fetch takes five. Arrival pays 0.2 utility units, delivering the requested item pays another 0.8, and each step costs 0.025. These are classroom payoffs.</p>
+<p>First suppose the tickets are uniformly shuffled. Station 1 takes the first ticket and station 2 the second. If the batch contains k tickets for A, either station draws A with marginal probability p = k/10. The two draws are dependent. Their expected utilities can still be added. Alternatively, suppose each station draws from a separate queue with its own unknown fraction between 1/10 and 9/10. A warehouse's order-batching rule can sort orders by location [1]. What matters here is whether that rule permits a low fraction of A at station 1 at the same time as a high fraction of A at station 2. All four plans are fixed before allocation.</p>
+<h2>Score the four plans</h2>
+<p>An empty visit scores 0.175. Let p₁ and p₂ be the probabilities of drawing A at stations 1 and 2. Bringing A scores 0.075 + 0.8p₁ in expectation at station 1. Bringing B scores 0.075 + 0.8(1 − p₂) at station 2. The shuffled batch imposes p₁ = p₂ = p. The possible endpoint scores for each fetch are 0.155 and 0.795. One shuffled batch forces these slopes to offset in the mean of the two fetches. Separate queues can put both fetches at 0.155.</p>
+<figure class="data"><div aria-label="Table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Station 1</th>
+<th scope="col">Station 2</th>
+<th scope="col">Separate queues</th>
+<th scope="col">One shuffled batch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty</td>
+<td>Empty</td>
+<td>0.175</td>
+<td>0.175</td>
+</tr>
+<tr>
+<td>Bring A</td>
+<td>Empty</td>
+<td>0.165</td>
+<td>0.165</td>
+</tr>
+<tr>
+<td>Empty</td>
+<td>Bring B</td>
+<td>0.165</td>
+<td>0.165</td>
+</tr>
+<tr>
+<td>Bring A</td>
+<td>Bring B</td>
+<td>0.155</td>
+<td>0.475</td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 1. Worst expected utility per station. The score averages the two stations equally and takes the worst admissible composition for each plan.</figcaption></figure>
+
+<h2>Extend the calculation</h2>
+<p>Let station i have weight wᵢ &gt; 0, with weights summing to one. At the midpoint m of the admissible interval, let the weighted mean utility be M. For a fixed plan the utility of station i varies linearly with slope bᵢ. If both endpoints m − h and m + h are admissible, separate queue compositions yield the minimum L = M − hΣᵢwᵢ|bᵢ|. Each station can reach its own worse endpoint. With a single shared composition, the minimum is C = M − h|Σᵢwᵢbᵢ| because the weighted sum has only one slope. This also holds for our discrete batch compositions.</p>
+<p>The triangle inequality gives C ≥ L. For h &gt; 0 the gap is positive exactly when some station slopes have opposite signs. This is a one-stage example of coupled and rectangular uncertainty sets, an established distinction in robust optimization [2]. A gap for a plan changes the winner only if it makes up that plan's disadvantage relative to its competitors.</p>
+<h2>Two exercises with solutions</h2>
+<p><strong>1. Vary the price of travel.</strong> Keep the same credits and replace the cost per step with c ≥ 0. For which c does the best plan strictly change from two empty visits under separate queues to two fetches under a shared batch?</p>
+<p><strong>Solution.</strong> Under separate queues, a fetch adds 0.8 × 0.1 − 4c to the worst score of an empty visit. Both stations therefore strictly prefer an empty visit when c &gt; 0.02. Under a shared batch, fetching at both stations earns 0.8 × 0.5 − 4c more per station than two empty visits. Fetching at just one station changes the mean by (0.08 − 4c)/2 compared with two empty visits, so it cannot improve on them for c &gt; 0.02. The strict reversal holds throughout 0.02 &lt; c &lt; 0.10. At c = 0.02 all four plans tie under separate queues. At c = 0.10 two empty visits and two fetches tie under the shared batch.</p>
+<p><strong>2. Change the success criterion.</strong> If five tickets request each product, what is the chance that <em>both</em> promised deliveries are correct? For the plan (bring A, bring B), it is (5/10) × (5/9) = 5/18. Conditioning on station 1 receiving A leaves five B tickets among nine. The 0.475 in Table 1 is an expected utility in the assigned units. It cannot serve as a probability of joint fulfillment.</p>
+<h2>Data and code availability</h2>
+<p>The companion file <code>study/dispatch_note.py</code> uses Python's standard library to enumerate all 90 ordered ticket allocations at each of nine compositions. Its four exact route scores are in <code>study/ticket_scores.csv</code>.</p>
+<p>The author keeps the study code and supplementary files in a private archive. This edition includes the manuscript only.</p>
+<h2>Author and disclosures</h2>
+<p>Vedant Thaker is the sole author. He framed the dispatch question around a shared batch and chose to present it as a two-station teaching example. OpenAI Codex assisted with checking the proof, enumerating the ticket assignments and drafting the teaching note, including the worked exercises.</p>
+<p>OpenAI Codex also assisted with editorial revisions, checks against the archived results and preparation of this edition.</p>
+<p>This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. The author declares no competing interests.</p>
+<h2>References</h2>
+<p class="reference">[1] R. de Koster, T. Le-Duc and K. J. Roodbergen. Design and control of warehouse order picking: A literature review. European Journal of Operational Research 182, 481–501 (2007). <a href="https://doi.org/10.1016/j.ejor.2006.07.009">https://doi.org/10.1016/j.ejor.2006.07.009</a></p>
+<p class="reference">[2] W. Wiesemann, D. Kuhn and B. Rustem. Robust Markov Decision Processes. Mathematics of Operations Research 38, 153–183 (2013). <a href="https://doi.org/10.1287/moor.1120.0566">https://doi.org/10.1287/moor.1120.0566</a></p>
+
+<div class="rights" id="cite"><h2>Suggested citation</h2><p>Thaker, Vedant (2026). <i>A two-station dispatch example with a shared ten-ticket batch</i>. Teaching note. Author edition, 30 December. <a href="https://vedant1602.github.io/research-library/dispatch-tickets/">https://vedant1602.github.io/research-library/dispatch-tickets/</a></p><p>Self-published by the author. No peer review is claimed. Original text and figures are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Third-party material retains its original terms.</p>
+<a href="../">Back to all research papers</a></div></article></main>
+<footer><span>© 2026 Vedant Thaker</span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 for original text and figures</a> <a href="https://github.com/VEDANT1602">Author profile</a></footer></body></html>

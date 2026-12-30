@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a stiffness query can stop before a point solve | Vedant Thaker</title>
+<meta name="description" content="Simple bounds settled 854 of 1,024 threshold decisions. In a separate test, the same bounds could not certify 2% accuracy on any of 48 strong fields."><meta name="author" content="Vedant Thaker">
+<meta property="og:title" content="When a stiffness query can stop before a point solve"><meta property="og:description" content="Simple bounds settled 854 of 1,024 threshold decisions. In a separate test, the same bounds could not certify 2% accuracy on any of 48 strong fields.">
+<link rel="canonical" href="https://vedant1602.github.io/research-library/stiffness-queries/"><link rel="stylesheet" href="../research.css">
+<meta name="citation_title" content="When a stiffness query can stop before a point solve">
+<meta name="citation_author" content="Thaker, Vedant">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_pdf_url" content="https://vedant1602.github.io/research-library/stiffness-queries/stiffness-queries.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_technical_report_institution" content="Independent researcher">
+<meta name="citation_keywords" content="numerical linear algebra, stiffness, error bounds">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "When a stiffness query can stop before a point solve", "headline": "When a stiffness query can stop before a point solve", "author": {"@type": "Person", "name": "Vedant Thaker", "url": "https://github.com/VEDANT1602"}, "datePublished": "2026-12-30", "abstract": "Whether to factor a cut spring network depends on what the caller needs. For a network with 42,848 unknowns, I tested whether each strong distributed field produced a response above the uniform-network value. Classical trial-energy bounds settled 854 of the 1,024 decisions. In a separate panel of 48 strong fields, those bounds alone never certified a relative error of 2% or less. For eight additional strong fields, a certified scalar estimate took 244.4 ms in total, including setup, against 283.5 ms for full solves with reused-pattern Cholesky. For the first field alone, Cholesky was faster (71.9 versus 91.9 ms). The scalar method first recovered its setup cost on the fourth field in seed order. The benchmark quantifies the cost of these two requested outputs under a fixed load and prescribed cut.", "url": "https://vedant1602.github.io/research-library/stiffness-queries/", "encoding": {"@type": "MediaObject", "contentUrl": "https://vedant1602.github.io/research-library/stiffness-queries/stiffness-queries.pdf", "encodingFormat": "application/pdf"}, "inLanguage": "en", "keywords": "numerical linear algebra, stiffness, error bounds", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true}</script>
+</head><body>
+<header><a class="brand" href="../../">Vedant Thaker</a><nav aria-label="Main"><a href="../">All papers</a><a href="https://github.com/VEDANT1602">GitHub</a></nav></header>
+<main><article>
+<div class="intro"><p class="label">Numerical benchmark</p><h1>When a stiffness query can stop before a point solve</h1>
+<p class="by"><a href="https://github.com/VEDANT1602" rel="author">Vedant Thaker</a> · Independent researcher · 30 December 2026</p>
+<div class="row"><a class="button primary" href="stiffness-queries.pdf">Download PDF · 6 pages</a><a href="#contribution">My contribution</a><a href="#cite">Cite this work</a></div></div>
+<div class="abstract"><h2>Abstract</h2><p>Whether to factor a cut spring network depends on what the caller needs. For a network with 42,848 unknowns, I tested whether each strong distributed field produced a response above the uniform-network value. Classical trial-energy bounds settled 854 of the 1,024 decisions. In a separate panel of 48 strong fields, those bounds alone never certified a relative error of 2% or less. For eight additional strong fields, a certified scalar estimate took 244.4 ms in total, including setup, against 283.5 ms for full solves with reused-pattern Cholesky. For the first field alone, Cholesky was faster (71.9 versus 91.9 ms). The scalar method first recovered its setup cost on the fourth field in seed order. The benchmark quantifies the cost of these two requested outputs under a fixed load and prescribed cut.</p></div>
+
+<h2 id="contribution">Contribution and implications</h2>
+<p><strong>When can a solver stop early?</strong> I specified a matched comparison to separate the cost of a yes-or-no decision from the cost of computing displacements. Across 1,024 strong fields, screening with Cholesky took 2.821 seconds against 24.910 for full solves, excluding setup in both cases. That 8.83-fold time ratio applies to the threshold question. A request for a displacement field would still require a full solve.</p>
+<h2>A value or a threshold decision</h2>
+<p>Single-bond changes in elastic networks can substantially alter a global response [1]. Here the quantity of interest is local. For a cut of prescribed length and location, how much elastic energy is released per squared pre-cut force in the next bond? One user may ask for that number to 2% relative accuracy. Another may count the fraction of random stiffness fields for which it exceeds the uniform-network value. A 2%-accurate answer near the reference can fall on its wrong side. A wide interval far from the reference can settle the decision immediately.</p>
+<p>Consider an n × n square network of scalar, nearest-neighbor springs at unit spacing. The two grip rows have prescribed displacement, and the lateral edges are free. Across the horizontal midline, remove the n/4 leftmost vertical bonds (n divisible by four), then release one further tip bond of unit stiffness. Let K be the positive-definite stiffness matrix of the remaining free nodes after this cut, and h its signed unit dipole at the tip endpoints. Under fixed grips, removing the tip releases its stored energy plus the relaxation energy of the surviving network. For nonzero pre-cut tip force F, these are F²/2 and F²hᵀK⁻¹h/2. Thus the normalized release E equals (1 + R)/2, where R = hᵀK⁻¹h. The unit stiffness fixes the scale. The index n measures specimen size at fixed spacing. A separate dense assembly solved displacement-controlled equilibria before and after removing the tip. Across three small sizes and three stiffness patterns, the measured energy loss divided by the squared tip force agreed with the dipole calculation within 10⁻¹¹ relative error.</p>
+<h2>What a uniform solve buys</h2>
+<p>Preprocessing can pay off when thousands of parameter queries share a geometry [2]. Factor the uniform post-cut matrix K₀ once. Write x₀ = K₀⁻¹h and R₀ = hᵀx₀. For bond incidence bₑ, the nonnegative weights wₑ = (bₑᵀx₀)²/R₀ sum to one. Use the uniform-network potential and flow as admissible trial fields in the Dirichlet and Thomson principles [3]. For stiffness vector k this gives (1 + R₀/Σₑwₑkₑ)/2 ≤ E ≤ (1 + R₀Σₑwₑ/kₑ)/2. For 0 &lt; L ≤ E ≤ U, returning √(LU) incurs at most √(U/L) − 1 relative error. To classify E, compare both endpoints with the reference.</p>
+<p>When only 16 known bonds change, cache H = BᵀK₀⁻¹B and f = Bᵀx₀ for their incidence columns B. With diagonal stiffness changes Δ, Woodbury gives R = R₀ − fᵀ(I + ΔH)⁻¹Δf [4]. Rank one is the Sherman–Morrison special case. For a distributed change on 86,059 bonds, a dense matrix with one double-precision entry per changed-bond pair alone would occupy about 55 GiB. The benchmark uses this classical update only for the stipulated 16-bond support.</p>
+<p>For general fields, start preconditioned conjugate gradient (PCG) at x₀ and apply K₀⁻¹ as preconditioner [5]. One variant targets relative residual 10⁻¹⁰. Another stops for the requested scalar output. For an iterate x set r = h − Kx and L = (1 + 2hᵀx − xᵀKx)/2. The unaccounted energy equals rᵀK⁻¹r/2. Since K ≥ kₘᵢₙ K₀ in quadratic-form order, U = L + rᵀK₀⁻¹r/(2kₘᵢₙ) bounds E from above. The stopping test recomputes the true residual before recording the interval. This certificate assumes exact arithmetic. The numerical checks below use a tolerance of 10⁻⁹.</p>
+<h2>A direct comparison on identical fields</h2>
+<p>The local family varies the 16 nearest surviving bonds to the tip independently, log-uniformly between 1/4 and 4. Distributed fields start with unit normal noise on the nodes, smoothed at three lattice spacings. Each bond takes its high or low stiffness according to the sign of the sum at its endpoints. Paired maps give mild values 0.8 and 1.25, or strong values 0.25 and 4. These laws define computational loads. No material has been fitted to them.</p>
+<p>Five sizes have 3,968 to 82,368 free nodes. At each size, eight seed indices generated fields in each family. Six methods ran in randomized order on each field. The two direct CHOLMOD configurations use supernodal LLᵀ [6]. One orders and factorizes each field from scratch. The other retains its symbolic factor and lower-triangle layout, then replaces the values and refactorizes. Fresh SuperLU uses its default sparse ordering. Classical Ruge–Stüben algebraic multigrid (AMG) in PyAMG [7] preconditions CG, either through a newly built hierarchy per field or through one hierarchy built on uniform stiffness. Both use symmetric Gauss–Seidel smoothing, V-cycles and a relative residual tolerance of 10⁻¹⁰. Those five methods solve for the full displacement vector.</p>
+<p>The sixth method only guarantees the scalar response to 2%. It tries the trial-field interval before assembly, then, when necessary, advances PCG using a uniform Cholesky factor until the residual interval is narrow enough. Both iterative multigrid methods start from zero; the certified iteration starts from the uniform solution paid for during setup. Single-thread timings include per-field assembly, required representation changes, factorization or hierarchy construction, and solution. Timing excludes field generation, shared geometry and reusable setup. The supplement records field-generation seeds and every method timing.</p>
+<p>At n = 208 both reusable solvers incurred 19.2 ms for geometry and 1.6 ms for uniform assembly. The additional setup took 19.9 ms for the Cholesky pattern and 52.3 ms for the certificate, a difference of 32.4 ms. Median strong-field query times after setup were 30.7 and 20.7 ms, respectively (Table 1). In ascending seed order the first three fields still favored Cholesky (133.9 versus 143.6 ms including setup). After the fourth the totals were 164.4 versus 161.9 ms. After eight the scalar method saved 39.1 ms, or 13.8% of total Cholesky time when both start from scratch. At n = 64 the eight strong fields together did not recover the scalar method’s setup cost. The trial bounds alone sufficed on the mild fields at n = 208, where the scalar method took a median 0.17 ms per query.</p>
+<figure class="data"><div aria-label="Table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th scope="col">n = 64</th>
+<th scope="col">n = 96</th>
+<th scope="col">n = 144</th>
+<th scope="col">n = 208</th>
+<th scope="col">n = 288</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fresh LU</td>
+<td>8.1 (1.2)</td>
+<td>18.6 (1.8)</td>
+<td>51.7 (2.7)</td>
+<td>138.8 (7.7)</td>
+<td>337.8 (36.5)</td>
+</tr>
+<tr>
+<td>Fresh Cholesky</td>
+<td>4.0 (0.3)</td>
+<td>9.2 (0.7)</td>
+<td>20.6 (3.0)</td>
+<td>50.9 (2.9)</td>
+<td>110.3 (8.9)</td>
+</tr>
+<tr>
+<td>Reused Cholesky</td>
+<td>1.8 (0.1)</td>
+<td>4.5 (0.4)</td>
+<td>12.0 (1.7)</td>
+<td>30.7 (1.0)</td>
+<td>69.7 (3.6)</td>
+</tr>
+<tr>
+<td>Field AMG</td>
+<td>14.9 (1.6)</td>
+<td>31.9 (3.6)</td>
+<td>69.8 (4.5)</td>
+<td>161.5 (13.6)</td>
+<td>329.4 (21.9)</td>
+</tr>
+<tr>
+<td>Uniform AMG</td>
+<td>29.3 (6.1)</td>
+<td>57.9 (4.0)</td>
+<td>115.8 (4.2)</td>
+<td>228.4 (13.6)</td>
+<td>424.2 (17.9)</td>
+</tr>
+<tr>
+<td>2% scalar</td>
+<td>1.6 (0.4)</td>
+<td>3.9 (0.9)</td>
+<td>10.4 (2.0)</td>
+<td>20.7 (3.0)</td>
+<td>44.4 (3.2)</td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 1. Median query time after setup in milliseconds, with interquartile width (75th minus 25th percentile) in parentheses. Each cell contains eight strong fields. Quartiles use linear interpolation. The point solvers return the full vector. The last row targets the scalar response to 2% relative accuracy.</figcaption></figure>
+
+<figure class="chart"><img alt="Figure 1. Strong distributed fields across five specimen sizes. Median per-field time is on a logarithmic scale. Each solid curve measures a full solve. The dashed curve measures the time to a certified scalar estimate." height="814" src="figure.png" width="1584"/><figcaption>Figure 1. Strong distributed fields across five specimen sizes. Median per-field time is on a logarithmic scale. Each solid curve measures a full solve. The dashed curve measures the time to a certified scalar estimate.</figcaption></figure>
+<p>Of the 40 strong-field comparisons in Table 1, the certified result was faster than reused-pattern Cholesky in 35, including all eight at each of the two largest sizes. The iterative AMG methods cost more than reused-pattern Cholesky at every size on median. At n = 288, building a fresh hierarchy reduced median CG iterations from 46.5 to 24 relative to uniform reuse. The medians of the phase times and individual paired timings are available in the supplement. Across all 120 fields, the four other full-solve methods agreed with SuperLU to within 1.9 × 10⁻¹⁴ in relative terms. The largest observed certified-estimate error was 1.478%.</p>
+<p>The storage tradeoff differs from the latency ranking. For one strong field at n = 288 the exported Cholesky L arrays occupied 53.6 MiB, the exported SuperLU L and U arrays 90.0 MiB, and the sparse operators and transfers in the nine AMG levels 18.4 MiB. These array totals use the actual index widths of each binding. Process workspaces, symbolic data, transient allocations and coarse dense factors are excluded. They do not establish peak memory use.</p>
+<h2>Classifying a threshold</h2>
+<p>At each of n = 64 and 208, the accuracy panel contained 48 fields per family. The trial interval alone certified 2% relative accuracy on every mild distributed field and on no local or strong field. This tests what the interval guarantees. For example, at n = 208 the trial estimate fell within 2% of the direct value on 21 of 48 local fields even though none passed the certification test. On the local fields, the known-support Woodbury update matched the direct value to roundoff. This rank-16 calculation illustrates the benefit of knowing which bonds vary; the update identity is classical [4].</p>
+<p>At n = 208 the uniform threshold is E₀ = 1.2059805. A separate timing panel used 1,024 further seed indices in each family. The localized queries used Woodbury. Distributed queries invoked the certified iteration whenever the trial interval intersected the band from E₀ − 10⁻¹¹ to E₀ + 10⁻¹¹. Each field was timed with both uniform-factor choices and a full reused-pattern Cholesky solve. The direct comparator reused its ordering but assembled and refactorized the field matrix for every query. A seeded permutation randomized the field order and the method order within each field. Both threshold pipelines agreed on every decision with the 3,072 full solves. For the 96 fields with an archived direct SuperLU check, the full Cholesky responses also agreed within numerical tolerance.</p>
+<figure class="data"><div aria-label="Table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Field family</th>
+<th scope="col">Above E₀ / 1,024</th>
+<th scope="col">PCG fallbacks</th>
+<th scope="col">Screen + Cholesky (s)</th>
+<th scope="col">Screen + LU (s)</th>
+<th scope="col">Full Cholesky (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 local</td>
+<td>555</td>
+<td>0</td>
+<td>0.086</td>
+<td>0.084</td>
+<td>25.223</td>
+</tr>
+<tr>
+<td>Distributed mild</td>
+<td>508</td>
+<td>33</td>
+<td>0.627</td>
+<td>0.930</td>
+<td>24.962</td>
+</tr>
+<tr>
+<td>Distributed strong</td>
+<td>532</td>
+<td>170</td>
+<td>2.821</td>
+<td>4.619</td>
+<td>24.910</td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 2. Total query time for 1,024 matched fields per family. The first two timings use the indicated uniform factor for Woodbury or screened PCG. The last column refactorizes and solves every field, including those settled by an interval. All three columns were measured in the same timing run. Generation, common geometry, uniform assembly and one-time setup are excluded.</figcaption></figure>
+
+<p>Shared geometry and uniform assembly took 68.4 and 1.2 ms, respectively. Additional setup was 94.2 ms for the Cholesky-screen pipeline, 180.4 ms for its LU counterpart and 18.2 ms for the direct symbolic factor. Across all 3,072 queries, adding shared preparation and each method’s setup once gives 3.698 s, 5.883 s and 75.182 s, respectively. Both screened pipelines prepared the 16-bond Woodbury cache once for the whole three-family workload. Table 1 used an Intel Xeon Platinum 8573C host and omitted that cache. Table 2 used an AMD EPYC 9V74. Absolute times should be compared within each table. On strong fields the trial interval settled 854 threshold decisions without iteration. The same trial bounds met the point-value tolerance on none of the 48 strong fields in the accuracy panel. Relative interval width controls the value request. The position of the interval relative to the threshold controls the decision. The Monte Carlo standard error for the modeled exceedance fraction is about 0.016. Acceptance fractions depend on the field law, cut geometry and reference.</p>
+<h2>Limits of the timing comparison</h2>
+<p>These are finite, two-dimensional scalar networks with fixed physical spacing, a prescribed cut and one load vector. Timing on a shared host, library versions, ordering, implementation overhead and multigrid tuning all affect the measurements. Five sizes show the observed scaling range. They cannot establish an asymptotic complexity law, a faster solver on three-dimensional systems, or a prediction of physical crack growth. A user who needs the full solution cannot substitute the scalar certificate.</p>
+<h2>Data and code availability</h2>
+<p>The supplement includes scripts, environment locks, source checks and machine-readable results. The five-size comparison has 720 timed method–field records. The accuracy panel has 288 field records. The paired threshold panel includes 3,072 fields, with both certified intervals and the full Cholesky response recorded for each. All fields can be regenerated from the published seeds.</p>
+<p>The private study archive includes <code>verify_scaling.py</code> and <code>verify_threshold_compare.py</code>. Individual timings and one-time costs are in <code>scaling_fields.csv</code> and <code>scaling_setup.csv</code>.</p>
+<p>The author keeps the study code and supplementary files in a private archive. This edition includes the manuscript only.</p>
+<h2>Author and disclosures</h2>
+<p>Vedant Thaker is the sole author. He specified the solver-selection question, the larger-scale direct and multigrid comparisons, and the matched Cholesky threshold benchmark. OpenAI Codex assisted with the derivations, implementation, benchmark execution, numerical cross-checks and manuscript drafting.</p>
+<p>OpenAI Codex also assisted with editorial revisions, checks against the archived results and preparation of this edition.</p>
+<p>This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. The author declares no competing interests.</p>
+<h2>References</h2>
+<p class="reference">[1] D. Hexner, A. J. Liu and S. R. Nagel. Linking microscopic and macroscopic response in disordered solids. Physical Review E 97, 063001 (2018). <a href="https://doi.org/10.1103/PhysRevE.97.063001">https://doi.org/10.1103/PhysRevE.97.063001</a></p>
+<p class="reference">[2] G. Rozza, D. B. P. Huynh and A. T. Patera. Reduced Basis Approximation and a Posteriori Error Estimation for Affinely Parametrized Elliptic Coercive Partial Differential Equations: Application to Transport and Continuum Mechanics. Archives of Computational Methods in Engineering 15, 229–275 (2008). <a href="https://doi.org/10.1007/s11831-008-9019-9">https://doi.org/10.1007/s11831-008-9019-9</a></p>
+<p class="reference">[3] A. Nachmias. Random Walks and Electric Networks. In Planar Maps, Random Walks and Circle Packing, Lecture Notes in Mathematics 2243, 11–31 (2020). <a href="https://doi.org/10.1007/978-3-030-27968-4_2">https://doi.org/10.1007/978-3-030-27968-4_2</a></p>
+<p class="reference">[4] H. V. Henderson and S. R. Searle. On Deriving the Inverse of a Sum of Matrices. SIAM Review 23(1), 53–60 (1981). <a href="https://doi.org/10.1137/1023004">https://doi.org/10.1137/1023004</a></p>
+<p class="reference">[5] R. Barrett, M. Berry, T. F. Chan, J. Demmel, J. Donato, J. Dongarra, V. Eijkhout, R. Pozo, C. Romine and H. van der Vorst. Templates for the Solution of Linear Systems: Building Blocks for Iterative Methods. SIAM (1994). <a href="https://doi.org/10.1137/1.9781611971538">https://doi.org/10.1137/1.9781611971538</a></p>
+<p class="reference">[6] Y. Chen, T. A. Davis, W. W. Hager and S. Rajamanickam. Algorithm 887: CHOLMOD, Supernodal Sparse Cholesky Factorization and Update/Downdate. ACM Transactions on Mathematical Software 35(3), article 22 (2008). <a href="https://doi.org/10.1145/1391989.1391995">https://doi.org/10.1145/1391989.1391995</a></p>
+<p class="reference">[7] N. Bell, L. N. Olson and J. Schroder. PyAMG: Algebraic Multigrid Solvers in Python. Journal of Open Source Software 7(72), 4142 (2022). <a href="https://doi.org/10.21105/joss.04142">https://doi.org/10.21105/joss.04142</a></p>
+
+<div class="rights" id="cite"><h2>Suggested citation</h2><p>Thaker, Vedant (2026). <i>When a stiffness query can stop before a point solve</i>. Numerical benchmark. Author edition, 30 December. <a href="https://vedant1602.github.io/research-library/stiffness-queries/">https://vedant1602.github.io/research-library/stiffness-queries/</a></p><p>Self-published by the author. No peer review is claimed. Original text and figures are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Third-party material retains its original terms.</p>
+<a href="../">Back to all research papers</a></div></article></main>
+<footer><span>© 2026 Vedant Thaker</span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 for original text and figures</a> <a href="https://github.com/VEDANT1602">Author profile</a></footer></body></html>

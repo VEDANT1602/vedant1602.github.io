@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The carbon opportunity in one hour of flexibility at ARCHER2 | Vedant Thaker</title>
+<meta name="description" content="A one-hour shift offered little room to cut modeled emissions. A four-week signal saved 0.0313% across 292,776 recorded jobs in eight sample weeks."><meta name="author" content="Vedant Thaker">
+<meta property="og:title" content="The carbon opportunity in one hour of flexibility at ARCHER2"><meta property="og:description" content="A one-hour shift offered little room to cut modeled emissions. A four-week signal saved 0.0313% across 292,776 recorded jobs in eight sample weeks.">
+<link rel="canonical" href="https://vedant1602.github.io/research-library/archer2-flexibility/"><link rel="stylesheet" href="../research.css">
+<meta name="citation_title" content="The carbon opportunity in one hour of flexibility at ARCHER2">
+<meta name="citation_author" content="Thaker, Vedant">
+<meta name="citation_publication_date" content="2026/12/30">
+<meta name="citation_pdf_url" content="https://vedant1602.github.io/research-library/archer2-flexibility/archer2-flexibility.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_technical_report_institution" content="Independent researcher">
+<meta name="citation_keywords" content="high performance computing, carbon intensity, scheduling">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "The carbon opportunity in one hour of flexibility at ARCHER2", "headline": "The carbon opportunity in one hour of flexibility at ARCHER2", "author": {"@type": "Person", "name": "Vedant Thaker", "url": "https://github.com/VEDANT1602"}, "datePublished": "2026-12-30", "abstract": "The ARCHER2 allocation archive records job starts but omits submission times and permission to defer jobs. This study asks how much three start choices could change modeled compute emissions using national average grid intensity. Eight weeks from March through September 2022 cover 292,776 allocations. In the protected schedule, jobs using up to four nodes could start immediately or after 30 or 60 minutes. Larger jobs kept their recorded starts. A four-week same-weekday signal yielded a modeled saving of 204.23 kg CO₂ (0.0313% of all-job compute emissions), against 116.09 kg for the previous-day signal. Holding the four-week policy’s schedule fixed and assigning each job a constant power between the March meter quartiles gave savings of 101–289 kg across the two extreme assignments. A feasible schedule with perfect information saved 1,001.99 kg. Relaxing capacity raised the upper bound to 1,017.09 kg (0.1559%). This bounds the opportunity within the assumed start choices and constant-power account.", "url": "https://vedant1602.github.io/research-library/archer2-flexibility/", "encoding": {"@type": "MediaObject", "contentUrl": "https://vedant1602.github.io/research-library/archer2-flexibility/archer2-flexibility.pdf", "encodingFormat": "application/pdf"}, "inLanguage": "en", "keywords": "high performance computing, carbon intensity, scheduling", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true}</script>
+</head><body>
+<header><a class="brand" href="../../">Vedant Thaker</a><nav aria-label="Main"><a href="../">All papers</a><a href="https://github.com/VEDANT1602">GitHub</a></nav></header>
+<main><article>
+<div class="intro"><p class="label">Scheduling study</p><h1>The carbon opportunity in one hour of flexibility at ARCHER2</h1>
+<p class="by"><a href="https://github.com/VEDANT1602" rel="author">Vedant Thaker</a> · Independent researcher · 30 December 2026</p>
+<div class="row"><a class="button primary" href="archer2-flexibility.pdf">Download PDF · 5 pages</a><a href="#contribution">My contribution</a><a href="#cite">Cite this work</a></div></div>
+<div class="abstract"><h2>Abstract</h2><p>The ARCHER2 allocation archive records job starts but omits submission times and permission to defer jobs. This study asks how much three start choices could change modeled compute emissions using national average grid intensity. Eight weeks from March through September 2022 cover 292,776 allocations. In the protected schedule, jobs using up to four nodes could start immediately or after 30 or 60 minutes. Larger jobs kept their recorded starts. A four-week same-weekday signal yielded a modeled saving of 204.23 kg CO₂ (0.0313% of all-job compute emissions), against 116.09 kg for the previous-day signal. Holding the four-week policy’s schedule fixed and assigning each job a constant power between the March meter quartiles gave savings of 101–289 kg across the two extreme assignments. A feasible schedule with perfect information saved 1,001.99 kg. Relaxing capacity raised the upper bound to 1,017.09 kg (0.1559%). This bounds the opportunity within the assumed start choices and constant-power account.</p></div>
+
+<h2 id="contribution">Contribution and implications</h2>
+<p><strong>How much could a better schedule still save?</strong> I compared forecasting rules across months while holding the allowed start times fixed. With perfect information, a feasible schedule came within 15.10 kg CO₂ of the 1,017.09 kg upper bound across eight weeks. That leaves little room to improve this idealized schedule by changing how it handles capacity. The much larger gap to the four-week rule also reflects advance knowledge of job duration.</p>
+<h2>The decision and the sample</h2>
+<p>A scheduler considering two later starts must estimate when the grid will be cleaner. Even an accurate forecast has little value if few jobs can move or the signal barely changes across those starts. Forecast-informed capacity controls are used in production [1], and comparisons across cloud workloads show that attainable reductions vary with the trace and location [2]. Here the question is how much of the available saving three simple signals can capture on the same calendar.</p>
+<p>The allocation archive gives UTC starts, ends and node counts [4]. We selected the first Monday-starting week of each calendar month from January to September 2022. We also retained March 14–20 to compare with the adjacent March week. Each week is a separate replay. All jobs starting in the week enter the carbon account through their completion. Already running jobs retain their original finish and occupy capacity. The resulting eight weeks cover seven months at one site. March contributes two weeks. The pooled percentage divides total savings by total baseline emissions, weighting each week by its baseline emissions.</p>
+<p>Two candidate weeks failed the feasibility check before policy scoring. Taken literally, their recorded concurrent allocations require 6,621 nodes in the week starting January 3 and 5,865 in the week starting February 7. Installed capacity is 5,860 nodes [8]. We excluded both whole weeks, retained the date and peak in the supplement, and did not select replacements. The cause of the discrepancy is unknown. In each included week an immediate-start replay recovered every recorded release-cohort start.</p>
+<h2>Three signals, one set of start choices</h2>
+<p>The recorded start acts as the release. Jobs with one to four nodes may request an immediate start or a delay of 30 or 60 minutes; larger jobs cannot request a change. For each candidate, the policy scores the half hour containing its start under one of three rules. <strong>Day</strong> uses that UTC slot yesterday. <strong>Week</strong> uses it seven days ago. <strong>Four weeks</strong> averages the values 7, 14, 21 and 28 days earlier. Each lag contributes only if values for all three candidate slots exist. The earliest start wins a tie. The no-history fallback is an immediate start; no participant in these eight weeks needed it. Each input half hour had ended before the job’s recorded start. The archive supplies realized grid-intensity estimates without their initial publication times or past vintages [7]. These three signals are historical persistence rules. A production forecast comparison would require the values that were actually available at each decision time. UTC defines the seasonal cycle even at the daylight-saving transition.</p>
+<p>We evaluate each signal under two service rules. Under the <strong>forward queue</strong>, requests enter a first-in, first-out ready queue and start when nodes become available. This decision needs only the release, the node count, the signal and observed completions. Incidental blocking can delay larger jobs or extend a participant’s wait past one hour. Under <strong>protected starts</strong>, larger jobs keep their original starts, and small jobs must use exactly one of the three allowed offsets. If the first-choice schedule exceeds capacity, an offline procedure considers shifts in descending order of the signal’s estimated intensity drop multiplied by node count. It accepts a shift only if the occupied intervals fit. The protected calculation therefore uses the original occupancy timetable to enforce the contract.</p>
+<p>The <strong>oracle</strong> evaluates each participant’s full run at all three starts against the realized grid series. Summing the best individual savings ignores contention and bounds the protected schedule from above. Scheduling candidate shifts in descending order of these savings, subject to capacity, supplies a feasible lower bound on the optimum. Carry-in jobs never move. Both bounds use the same jobs, power model and allowed starts as the protected signals.</p>
+<h2>Savings across the eight weeks</h2>
+<p>The account integrates national half-hourly intensity [7] over each run and multiplies it by allocated nodes and 512.18 W/node. That common power is the median of 953,798 positive ARCHER2 job-step readings from March out of 966,839 completed steps; the interquartile range was 438.18–541.10 W/node [5,6]. These meter records cannot be joined to the individual allocations. A common power changes the mass scale equally under every policy. It does not capture job-specific power or changes in the job mix over the year.</p>
+<figure class="data"><div aria-label="Table 1" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Week starting (2022, UTC)</th>
+<th scope="col">All jobs</th>
+<th scope="col">Day (%)</th>
+<th scope="col">Week (%)</th>
+<th scope="col">Four weeks (%)</th>
+<th scope="col">Oracle ceiling (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03-07</td>
+<td>38,794</td>
+<td>0.0922</td>
+<td>0.1251</td>
+<td>0.1305</td>
+<td>0.4061</td>
+</tr>
+<tr>
+<td>03-14</td>
+<td>37,971</td>
+<td>0.0233</td>
+<td>0.0540</td>
+<td>0.0540</td>
+<td>0.2258</td>
+</tr>
+<tr>
+<td>04-04</td>
+<td>29,057</td>
+<td>0.0259</td>
+<td>0.0276</td>
+<td>0.0354</td>
+<td>0.1727</td>
+</tr>
+<tr>
+<td>05-02</td>
+<td>24,461</td>
+<td>0.0202</td>
+<td>0.0136</td>
+<td>0.0149</td>
+<td>0.0668</td>
+</tr>
+<tr>
+<td>06-06</td>
+<td>54,952</td>
+<td>0.0156</td>
+<td>0.0357</td>
+<td>0.0576</td>
+<td>0.1601</td>
+</tr>
+<tr>
+<td>07-04</td>
+<td>43,989</td>
+<td>−0.0280</td>
+<td>−0.0009</td>
+<td>−0.0016</td>
+<td>0.1026</td>
+</tr>
+<tr>
+<td>08-01</td>
+<td>32,932</td>
+<td>0.0185</td>
+<td>0.0035</td>
+<td>0.0113</td>
+<td>0.1754</td>
+</tr>
+<tr>
+<td>09-05</td>
+<td>30,620</td>
+<td>0.0060</td>
+<td>0.0102</td>
+<td>0.0038</td>
+<td>0.0788</td>
+</tr>
+<tr>
+<td><strong>Pooled</strong></td>
+<td><strong>292,776</strong></td>
+<td><strong>0.0178</strong></td>
+<td><strong>0.0276</strong></td>
+<td><strong>0.0313</strong></td>
+<td><strong>0.1559</strong></td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 1. Gross saving with protected starts as a percentage of all jobs’ baseline compute emissions. Negative values mean more emissions. The pooled denominator is 652,487.47 kg CO₂. Of all releases, 241,030 were small enough to participate.</figcaption></figure>
+
+<p>Four-week persistence captured 20.1% of the pooled ceiling; day and week persistence captured 11.4% and 17.7%. The extra historical weeks improved on yesterday in both March cohorts and in June. In May and August the day rule performed best of the three; in September single-week persistence performed best. All three protected rules increased emissions in July despite a positive oracle ceiling. The low July savings are therefore not explained solely by a lack of flexible starts. Eight selected weeks do not establish a recurring seasonal ranking.</p>
+<figure class="data"><div aria-label="Table 2" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Selection of starts</th>
+<th scope="col">Saved CO₂ with protected starts (kg)</th>
+<th scope="col">Saved CO₂ in forward queue (kg)</th>
+<th scope="col">Mean added wait in forward queue (min)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day persistence</td>
+<td>116.09</td>
+<td>121.48</td>
+<td>23.13</td>
+</tr>
+<tr>
+<td>Week persistence</td>
+<td>180.23</td>
+<td>182.64</td>
+<td>23.65</td>
+</tr>
+<tr>
+<td>Four-week mean</td>
+<td>204.23</td>
+<td>210.76</td>
+<td>24.56</td>
+</tr>
+<tr>
+<td>Feasible protected oracle</td>
+<td>1,001.99</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Protected oracle ceiling</td>
+<td>1,017.09</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><figcaption>Table 2. Pooled savings and mean delays from recorded start times across all 292,776 jobs, including jobs that started on time. The feasible and capacity-relaxed schedules bound the best possible protected saving between 0.1536% and 0.1559%. The forward queue allows incidental delays outside that contract.</figcaption></figure>
+
+<p>For March 7 and 14, the protected day signal reached 22.7% and 10.3% of ceilings of 221.58 and 167.62 kg. In the second March week the forward queue using the day signal cut modeled participant emissions by 17.86 kg (0.1144% of participant baseline). Five delayed nonparticipants added 0.03 kg, leaving 17.83 kg of modeled saving (0.0240% of all-job baseline).</p>
+<h2>Sensitivity to job power</h2>
+<p>The meter distribution allows a stress test of the pooled result even though it cannot identify any job’s actual power. We held the four-week protected schedule fixed. At the median 512.18 W/node, the jobs that moved to cleaner intervals saved 571.12 kg, while those that moved to dirtier intervals added 366.89 kg. Each job’s carbon change scales linearly with its power if the job draws the same power at either start.</p>
+<p>Assign each job a constant power in the interval 438.18–541.10 W/node, the March meter quartiles. Aggregate saving is smallest when every carbon-saving job draws the lower power and every carbon-increasing job draws the upper power. Interchanging the assignments gives the largest saving. Across the eight cohorts the resulting range was 100.99–289.49 kg, compared with 204.23 kg at the common median. For July it extended from an increase of 10.82 kg to a saving of 8.16 kg. Power heterogeneity within this interval therefore preserves the sign of the pooled saving but can change the sign for July. The interval covers only the middle half of the March step-level meter distribution. Actual job powers outside it, time-varying draw within jobs and correlation with workload remain unmeasured.</p>
+<h2>Interpretation</h2>
+<p>Changing from yesterday’s signal to a four-week mean captured an additional 88.14 kg across the protected sample. Much more apparent potential separates that forecast from the oracle. The oracle knows future intensity and each runtime, while the three forecasts score only the starting half hour. Their distance to the oracle combines errors in the grid signal with the value of knowing how long jobs will run. Even the capacity-relaxed upper bound is less than 0.16% of modeled compute emissions across all jobs.</p>
+<p>Feng et al. [3, §IV-A and Table III] estimated a 15.4% reduction at 1.5 hours of additional mean waiting on 157 held-out windows. Their 224 daily windows contained 165,887 filtered CEA-Curie jobs with recorded submission times. They randomly aligned the 2011 workloads with 2025 British grid intensity, assigned deadlines and assumed 10 W/core. Their earliest-feasible baseline and flexibility contract differ from the recorded-start account here.</p>
+<p>This replay has no observed submission times, delay permissions, reservations or service priorities. It cannot reconstruct the production submission queue. The dates sample a fraction of one operating year; capacity conflicts remove two winter weeks. The account measures a change in attributed compute carbon using half-hourly national averages. Marginal grid emissions, facility loads and scheduler energy are outside its boundary, so the estimates cannot establish an electricity or site-level emissions saving. The small estimated benefit and the added waiting would need to be assessed together with users and the site operator before a deployment decision.</p>
+<h2>Data and code availability</h2>
+<p>The supplement contains source URLs and checksums, weekly inclusion decisions, the eight-week policy table, the original March inputs and the independent integration checks. Retrieval scripts rebuild the extended analysis from the public ARCHER2 allocation file [4] and the British intensity archive [7]. Licensing and calibration sources accompany the scripts.</p>
+<p>The allocation, grid-intensity and energy data [4, 7, 5] use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I filtered job records, converted timestamps, aligned half-hourly national estimates and summarized job power using quartiles.</p>
+<p>The study archive includes the eight-week ledger, the per-week power sensitivity, the input manifest and the reproduction commands in its README.</p>
+<p>The author keeps the study code and supplementary files in a private archive. This edition includes the manuscript only.</p>
+<h2>Author and disclosures</h2>
+<p>Vedant Thaker is the sole author. He specified the comparison of forecast quality with scheduling flexibility and requested the cross-month test of seasonal persistence. OpenAI Codex assisted with the replay, seasonal and oracle calculations, the job-power sensitivity calculation, numerical and source checks, and drafting.</p>
+<p>OpenAI Codex also assisted with editorial revisions, checks against the archived results and preparation of this edition.</p>
+<p>This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors. The author declares no competing interests.</p>
+<h2>References</h2>
+<p class="reference">[1] A. Radovanović et al. Carbon-Aware Computing for Datacenters. IEEE Transactions on Power Systems 38, 1270–1280 (2023). <a href="https://doi.org/10.1109/TPWRS.2022.3173250">https://doi.org/10.1109/TPWRS.2022.3173250</a></p>
+<p class="reference">[2] T. Sukprasert, A. Souza, N. Bashir, D. Irwin and P. Shenoy. On the Limitations of Carbon-Aware Temporal and Spatial Workload Shifting in the Cloud. EuroSys, 924–941 (2024). <a href="https://doi.org/10.1145/3627703.3650079">https://doi.org/10.1145/3627703.3650079</a></p>
+<p class="reference">[3] W. Feng, A. Dasgupta, Z. D. Tekler, S. Ahuja, J. Zheng and X. Jiang. COAST: Congestion-Aware Start-Time Recommendations for Carbon-Aware HPC Jobs. arXiv:2609.05443v1 (2026), preprint. <a href="https://arxiv.org/abs/2609.05443v1">https://arxiv.org/abs/2609.05443v1</a></p>
+<p class="reference">[4] A. Jackson and I. Lamprakis. HPC System Usage Data, v1.0. ARCHER2 Slurm summary dataset (2024). <a href="https://doi.org/10.5281/zenodo.14284189">https://doi.org/10.5281/zenodo.14284189</a></p>
+<p class="reference">[5] A. Turner and A. Basden. HPC-JEEP: Energy Usage on ARCHER2 and the DiRAC COSMA HPC services dataset (2022). <a href="https://doi.org/10.5281/zenodo.7128646">https://doi.org/10.5281/zenodo.7128646</a></p>
+<p class="reference">[6] A. Turner and A. Basden. HPC-JEEP: Energy Usage on ARCHER2 and the DiRAC COSMA HPC services. Technical report (2022). <a href="https://doi.org/10.5281/zenodo.7137390">https://doi.org/10.5281/zenodo.7137390</a></p>
+<p class="reference">[7] National Energy System Operator and partners. Carbon Intensity API for Great Britain. National half-hourly estimates and data license. <a href="https://carbonintensity.org.uk/">https://carbonintensity.org.uk/</a></p>
+<p class="reference">[8] ARCHER2 Service. Hardware overview. HPE Cray EX compute nodes and system configuration. <a href="https://docs.archer2.ac.uk/user-guide/hardware/">https://docs.archer2.ac.uk/user-guide/hardware/</a></p>
+
+<div class="rights" id="cite"><h2>Suggested citation</h2><p>Thaker, Vedant (2026). <i>The carbon opportunity in one hour of flexibility at ARCHER2</i>. Scheduling study. Author edition, 30 December. <a href="https://vedant1602.github.io/research-library/archer2-flexibility/">https://vedant1602.github.io/research-library/archer2-flexibility/</a></p><p>Self-published by the author. No peer review is claimed. Original text and figures are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Third-party material retains its original terms.</p>
+<a href="../">Back to all research papers</a></div></article></main>
+<footer><span>© 2026 Vedant Thaker</span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 for original text and figures</a> <a href="https://github.com/VEDANT1602">Author profile</a></footer></body></html>
